@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#153e43">
-<title>立体图形与平面图形 · 七年级几何实验室</title>
+<title>几何图形 · 七年级几何实验室</title>
 <style>
 :root{color-scheme:light;--ink:#1c3540;--dim:#546974;--line:#d5e0df;--teal:#0e7068;--teal-dark:#0a5653;--paper:#f4f7f6;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-family:"Inter","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;font-size:16px;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,select{cursor:pointer}button{color:inherit}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #397dcb;outline-offset:3px}button:disabled{cursor:default}svg{display:block}.ic{width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}h1,h2,h3,p{margin:0}
@@ -22,10 +22,772 @@ main{max-width:1680px;margin:0 auto;padding:clamp(22px,2.3vw,38px) clamp(18px,3.
 .btn:disabled{background:#f5f7f5;border-color:#e0e6e2;color:#788b88}.presenting .intro{display:none}.presenting main{padding-top:16px}.presenting .stage{height:clamp(275px,calc(100vh - 317px),790px)}@media(max-width:670px){.presenting .stage{height:47vh}}
 @media print{.top nav,.full,.stage-tools,.drag-tip,.actions{display:none}main{padding:12px}.workspace{grid-template-columns:1fr 250px}.library{display:none}}
 </style>
-<style>@media(max-width:430px){.top-inner{gap:3px;padding:0 8px}.brand{font-size:15px;letter-spacing:0}.brandicon{width:23px}.logo{gap:4px}.top nav{gap:3px}.top nav button{padding-inline:3px;font-size:12px}.full{padding:5px;margin-left:4px}.full .ic{width:15px;height:15px}}</style></head>
+<style>
+.chapter{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:21px}.chapter-copy{min-width:0}.chapter-copy p{margin-top:6px;font-size:15px;color:var(--dim);line-height:1.65}.chapter-tools,.solid-modes,.chapter-quiz{display:flex;align-items:center;flex:none}.chapter-tools{gap:12px}.chapter-quiz{gap:7px;padding:9px 13px;border:1px solid #bfd3c9;border-radius:7px;background:#fff;font-size:14px;color:#285d51;font-weight:620}.chapter-quiz:hover{background:#edf6ef}.chapter-quiz .ic{width:16px;height:16px}.solid-modes{padding:3px;border-radius:8px;background:#e7eee8;border:1px solid #d5e1d8;gap:2px}.solid-modes button{font-size:14px;padding:6px 12px;line-height:1.35;border:1px solid transparent;border-radius:5px;background:transparent;color:#476158}.solid-modes button[aria-pressed=true]{border-color:#aac8b7;background:#fff;color:#095c4c;font-weight:700;box-shadow:0 1px 3px #193f2e12}.presenting .chapter{margin-bottom:10px;justify-content:flex-end}.presenting .chapter-copy{display:none}
+@media(min-width:881px) and (max-height:790px){.chapter{margin-bottom:14px}}
+@media(max-width:880px){.chapter{flex-wrap:wrap;gap:10px}.chapter-tools{margin-left:auto}.chapter-copy p{font-size:14px}}
+@media(max-width:570px){.chapter{align-items:flex-start;margin-bottom:13px}.chapter-copy{flex:1 1 100%}.chapter-tools{width:100%;justify-content:space-between}.chapter-quiz{margin-left:auto}.solid-modes button{font-size:13px;padding:5px 10px}.chapter-quiz{font-size:13px;padding:7px 10px}.chapter-copy p{margin-top:3px}.top-inner{gap:4px;padding:0 8px}.brand{font-size:15px;letter-spacing:0}.brandicon{width:24px}.logo{gap:4px}.top nav{gap:3px}.top nav button{padding-inline:3px;font-size:13px}.full{padding:5px;margin-left:3px}.full .ic{width:16px;height:16px}}
+@media print{.chapter-tools,.top nav{display:none}}
+</style></head>
 <body>
-<header class="top"><div class="top-inner"><div class="logo"><svg viewBox="0 0 40 42" class="brandicon" aria-hidden="true"><path d="M20 2 36 11 20 20 4 11Z" fill="#f6cb7b"/><path d="m3 13 16 9v18L3 31Z" fill="#91d6be"/><path d="m37 13-16 9v18l16-9Z" fill="#5ca4a2"/><path d="m10 17 0 10 7 4" fill="none" stroke="#f5fcf2" stroke-width="1.8" stroke-linecap="round"/></svg><span class="brand">几何实验室</span></div><span class="course">七年级数学</span><nav aria-label="课堂活动"><button class="active" id="pairTab" aria-current="page"><i data-icon="shapes"></i>体与面</button><button id="exploreTab"><i data-icon="layers"></i>展开与折叠</button><button id="quizTab"><i data-icon="pencil"></i>课堂挑战</button></nav><button class="full" id="full" aria-label="全屏演示"><i data-icon="full"></i><span>全屏演示</span></button></div></header>
-<main><div class="intro"><div class="lesson"><b id="periodLabel">第 01 课时</b><span>几何图形</span></div><h1 id="lessonTitle">立体图形与平面图形</h1><p id="lessonIntro">立体图形占据空间，平面图形的各部分都在同一平面内。选一个模型，观察它的面。</p></div>
+<header class="top"><div class="top-inner"><div class="logo"><svg viewBox="0 0 40 42" class="brandicon" aria-hidden="true"><path d="M20 2 36 11 20 20 4 11Z" fill="#f6cb7b"/><path d="m3 13 16 9v18L3 31Z" fill="#91d6be"/><path d="m37 13-16 9v18l16-9Z" fill="#5ca4a2"/><path d="m10 17 0 10 7 4" fill="none" stroke="#f5fcf2" stroke-width="1.8" stroke-linecap="round"/></svg><span class="brand">几何实验室</span></div><span class="course">七年级数学</span><nav aria-label="几何图形学习栏目"><button type="button" data-topic="geometry" class="active" aria-current="page"><i data-icon="shapes"></i>几何图形</button><button type="button" data-topic="plane"><i data-icon="tiles"></i>平面图形</button><button type="button" data-topic="solid"><i data-icon="cube"></i>立体图形</button></nav><button class="full" id="full" aria-label="全屏演示"><i data-icon="full"></i><span>全屏演示</span></button></div></header>
+<main><header class="chapter">
+  <div class="chapter-copy"><h1 id="lessonTitle">认识几何图形</h1><p id="lessonIntro">从同一个茶叶罐出发，看整体和看一个面，会得到哪些几何图形？</p></div>
+  <div class="chapter-tools"><div id="solidModes" class="solid-modes" role="group" aria-label="立体图形观察方式" hidden>
+    <button type="button" data-mode="faces">体与面</button><button type="button" data-mode="net">展开图</button><button type="button" data-mode="views">三视图</button>
+  </div><button type="button" class="chapter-quiz" id="quizTab"><i data-icon="pencil"></i>课堂挑战</button></div>
+</header>
+<style>
+#overviewLesson{--ov-rule:#d1ded7;--ov-teal:#146557;--ov-gold:#a76b26;--ov-text:#203d40;display:grid;grid-template-columns:minmax(0,1.95fr) minmax(280px,.95fr);gap:16px;color:var(--ov-text);align-items:start}
+#overviewLesson[hidden]{display:none}
+#overviewLesson .ov-card{background:white;border:1px solid var(--ov-rule);border-radius:13px;overflow:hidden}
+#overviewLesson .ov-head{padding:15px 18px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--ov-rule)}
+#overviewLesson .ov-head h2{font-size:19px;line-height:1.4;margin:0}
+#overviewLesson .ov-mark{width:23px;height:23px;color:var(--ov-teal);flex:none}
+#overviewLesson .ov-tree{padding:16px 17px 10px;background:linear-gradient(180deg,#f8fbf8,white 38%)}
+#overviewLesson .ov-root{background:#1c5550;border-radius:8px;padding:7px 20px;color:#fff;font-size:17px;font-weight:700;width:fit-content;margin:0 auto;text-align:center}
+#overviewLesson .ov-fork{height:27px;position:relative}
+#overviewLesson .ov-fork:before{content:'';position:absolute;top:0;height:11px;left:50%;border-left:2px solid #a3bfb2}
+#overviewLesson .ov-fork:after{content:'';position:absolute;left:calc(25% - 3px);right:calc(25% - 3px);top:10px;bottom:0;border:2px solid #a3bfb2;border-bottom:0;border-radius:7px 7px 0 0}
+#overviewLesson .ov-branches{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#overviewLesson .ov-branch{min-width:0;border:1px solid #cadbd0;border-radius:9px;overflow:hidden;background:#fff;padding-bottom:7px}
+#overviewLesson .ov-branch[data-family=solid]{border-color:#e0d4b9}
+#overviewLesson .ov-branch-hd{padding:11px 13px;background:#e8f3eb;border-bottom:1px solid #cbded0}
+#overviewLesson [data-family=solid] .ov-branch-hd{background:#fbf1de;border-color:#e7d9bb}
+#overviewLesson .ov-branch-hd h3{margin:0 0 4px;color:#165e50;font-size:19px}
+#overviewLesson [data-family=solid] .ov-branch-hd h3{color:#79551f}
+#overviewLesson .ov-branch-hd p{font-size:14px;line-height:1.5;margin:0;color:#3e6057}
+#overviewLesson [data-family=solid] .ov-branch-hd p{color:#63543e}
+#overviewLesson .ov-group{margin:10px 12px 8px}
+#overviewLesson .ov-group h4{margin:0 0 6px;font-size:14px;color:#48675e;font-weight:680}
+#overviewLesson [data-family=solid] .ov-group h4{color:#715f40}
+#overviewLesson .ov-shape-list{display:flex;flex-wrap:wrap;gap:5px}
+#overviewLesson .ov-shape{background:#fff;border:1px solid #d0ddd7;color:#27493f;border-radius:6px;display:inline-flex;align-items:center;gap:4px;padding:4px 7px;min-height:32px;font-size:14px;line-height:1.35}
+#overviewLesson .ov-shape:hover,#overviewLesson .ov-shape:focus-visible{border-color:#4f997e;background:#edf6ef}
+#overviewLesson .ov-shape svg{width:20px;height:20px;flex:none}
+#overviewLesson .ov-sort{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px 4px;flex-wrap:wrap}
+#overviewLesson .ov-sort>span{color:#705f46;font-size:12px;font-weight:650}
+#overviewLesson .ov-sort>div{display:inline-flex;gap:2px;background:#f5f2eb;border:1px solid #ded9cd;padding:2px;border-radius:6px}
+#overviewLesson .ov-sort button{border:1px solid transparent;border-radius:4px;padding:3px 8px;font-size:13px;color:#665d50;background:transparent;min-height:25px}
+#overviewLesson .ov-sort button[aria-pressed=true]{border-color:#d8c5a4;background:#fff;color:#684c22;font-weight:660}
+#overviewLesson .ov-solid-groups[data-sort=form] .ov-group{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:6px;margin:5px 9px}
+#overviewLesson .ov-solid-groups[data-sort=form] h4{margin:0;padding-top:6px;white-space:nowrap}
+#overviewLesson .ov-solid-groups[data-sort=form] .ov-shape{padding:3px 5px;min-height:29px}
+#overviewLesson .ov-solid-groups[data-sort=form] .ov-shape-list{gap:3px}
+@media(max-width:540px){#overviewLesson .ov-sort{padding:6px;gap:3px}#overviewLesson .ov-solid-groups[data-sort=form] .ov-group{display:block;margin:6px}#overviewLesson .ov-solid-groups[data-sort=form] h4{padding-top:0;margin-bottom:3px}}
+#overviewLesson .ov-tree-note{padding:0 2px;margin:11px 0 1px;font-size:13px;color:#566e63;line-height:1.5}
+#overviewLesson .ov-tabs{display:flex;gap:4px;padding:4px;background:#eff4f0;border:1px solid #d8e2d9;border-radius:8px;margin:14px 16px 11px}
+#overviewLesson .ov-tabs button{font-size:14px;padding:6px 2px;flex:1;background:transparent;color:#52695f;border:1px solid transparent;border-radius:5px}
+#overviewLesson .ov-tabs button[aria-pressed=true]{border-color:#c3d7c7;background:#fff;box-shadow:0 1px 3px #245d4020;color:#185c50;font-weight:680}
+#overviewLesson .ov-art{aspect-ratio:1.72;background-color:#f0f6ef;background-image:linear-gradient(#7fa69725 1px,transparent 1px),linear-gradient(90deg,#7fa69725 1px,transparent 1px);background-size:19px 19px;border-block:1px solid #d4e3d6;display:grid;align-items:center;position:relative}
+#overviewLesson .ov-art svg{width:100%;max-height:270px;height:100%}
+#overviewLesson .ov-art[data-part=lid] .ov-body-model,#overviewLesson .ov-art[data-part=body] .ov-lid-model{display:none}
+#overviewLesson .ov-copy{padding:14px 17px 16px}
+#overviewLesson .ov-copy h3{font-size:17px;margin:0 0 5px}
+#overviewLesson .ov-copy p{font-size:15px;line-height:1.65;margin:0 0 13px}
+#overviewLesson .ov-open{border:1px solid #bdcfc4;background:#edf5ee;color:var(--ov-teal);padding:7px 14px;border-radius:7px;font-size:14px;font-weight:670}
+#overviewLesson .ov-open:hover{background:#dceee0}
+@media(max-width:1010px){#overviewLesson{grid-template-columns:minmax(0,1.8fr) minmax(235px,.95fr);gap:10px}#overviewLesson .ov-tree{padding:12px 10px 8px}#overviewLesson .ov-branches{gap:8px}#overviewLesson .ov-branch-hd{padding:9px 10px}#overviewLesson .ov-group{margin:9px 8px}#overviewLesson .ov-shape{padding:4px 5px}#overviewLesson .ov-art{aspect-ratio:1.35}}
+@media(max-width:800px){#overviewLesson{grid-template-columns:1fr;gap:10px}#overviewLesson .ov-art{aspect-ratio:2.75}#overviewLesson .ov-art>svg{max-height:210px}#overviewLesson .ov-study{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}#overviewLesson .ov-study .ov-head,#overviewLesson .ov-study .ov-tabs{grid-column:1/-1}#overviewLesson .ov-study .ov-copy{align-self:center}#overviewLesson .ov-study .ov-art{aspect-ratio:2;border-right:1px solid #d4e3d6}}
+@media(max-width:540px){#overviewLesson .ov-head{padding:12px}#overviewLesson .ov-branch-hd p{font-size:13px}#overviewLesson .ov-branch-hd h3{font-size:17px}#overviewLesson .ov-branch-hd{padding:8px}#overviewLesson .ov-group h4{font-size:13px}#overviewLesson .ov-shape{font-size:13px;gap:3px}#overviewLesson .ov-shape svg{width:17px;height:17px}#overviewLesson .ov-tree-note{font-size:12px}#overviewLesson .ov-study{display:block}#overviewLesson .ov-study .ov-art{aspect-ratio:2.4;border-right:0}#overviewLesson .ov-fork{height:22px}}
+</style>
+<section id="overviewLesson" aria-labelledby="overviewTreeTitle" hidden>
+  <div class="ov-card">
+    <div class="ov-head"><svg class="ov-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1.2"/><path d="M12 7v5M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="5" rx="1.2"/><rect x="16" y="16" width="6" height="5" rx="1.2"/></svg><h2 id="overviewTreeTitle">几何图形的分类</h2></div>
+    <div class="ov-tree"><div class="ov-root">几何图形</div><div class="ov-fork" aria-hidden="true"></div>
+      <div class="ov-branches">
+        <section class="ov-branch" data-family="plane"><div class="ov-branch-hd"><h3>平面图形</h3><p>各部分都在同一个平面内。</p></div><div class="ov-group"><h4>多边形举例</h4><div class="ov-shape-list" data-shapes="triangle rect square polygon"></div></div><div class="ov-group"><h4>边界含曲线的图形举例</h4><div class="ov-shape-list" data-shapes="circle sector"></div></div></section>
+        <section class="ov-branch" data-family="solid"><div class="ov-branch-hd"><h3>立体图形</h3><p>各部分不全在同一个平面内。</p></div><div class="ov-sort"><span>本课举例</span><div role="group" aria-label="立体图形的分类依据"><button type="button" data-sort="form" aria-pressed="true">按形状</button><button type="button" data-sort="surface" aria-pressed="false">按表面</button></div></div><div class="ov-solid-groups" data-sort="form"></div></section>
+      </div><p class="ov-tree-note">点选图形可进一步观察。正方形是特殊的长方形，正方体也是特殊的长方体。</p>
+    </div>
+  </div>
+  <section class="ov-card ov-study" aria-labelledby="overviewExampleTitle">
+    <div class="ov-head"><svg class="ov-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 4 14 4 14 0V5M5 15c1 3 13 3 14 0"/></svg><h2 id="overviewExampleTitle">从实物中找图形</h2></div>
+    <div class="ov-tabs" role="group" aria-label="选择茶叶罐的观察部位"><button type="button" data-part="body" aria-pressed="true">整个茶叶罐</button><button type="button" data-part="lid" aria-pressed="false">罐盖的面</button></div>
+    <div class="ov-art" data-part="body">
+      <svg viewBox="0 0 300 165" aria-label="圆柱形茶叶罐与从中抽象出的图形" role="img">
+        <g stroke="#365c50" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M28 35v91c0 19 87 19 87 0V35Z" fill="#468879" stroke-width="2"/>
+          <path d="M29 64q44 13 85 0v48q-42 15-85 0Z" fill="#f5dfa6"/>
+          <path d="M39 103q14-23 34-14-9 2-14 9 22-7 33-21 1 17-16 26-16 7-37 0Z" fill="#488a71" stroke-width="1.1"/>
+          <path d="M49 103q22-3 39-20" fill="none" stroke="#faf3d5" stroke-width="1.4"/>
+          <path d="M28 35v8c0 16 87 16 87 0v-8Z" fill="#d4b974"/>
+          <ellipse cx="71.5" cy="35" rx="43.5" ry="11" fill="#f2d49b" stroke-width="2"/>
+          <ellipse cx="71.5" cy="35" rx="34" ry="7" fill="none" stroke="#b3975e" stroke-width="1.2"/>
+          <path d="M30 125c8 9 72 13 83 0" fill="none" stroke="#a3cdb3"/>
+          <g class="ov-body-model">
+            <path d="M125 83h35m-4-4 5 4-5 4" stroke-dasharray="3 3" fill="none" stroke-width="1.7"/>
+            <path d="M182 43v79c0 18 79 18 79 0V43Z" fill="#91c8b5" stroke-width="2"/>
+            <ellipse cx="221.5" cy="43" rx="39.5" ry="11" fill="#c9e2c9" stroke-width="2"/>
+          </g>
+          <g class="ov-lid-model">
+            <ellipse cx="71.5" cy="35" rx="43.5" ry="11" fill="#f0c073" stroke="#835c24" stroke-width="2.5"/>
+            <path d="M122 36q26-1 39 24m-6-2 6 3 1-7" fill="none" stroke-dasharray="3 3" stroke-width="1.7"/>
+            <circle cx="221.5" cy="81" r="42" fill="#edc078" stroke="#855c27" stroke-width="2"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="ov-copy" aria-live="polite"><h3>整个罐子的形状接近圆柱</h3><p>把商标、花纹和材料略去，只保留罐子的形状，就能抽象出一个圆柱。</p><button class="ov-open" type="button">观察圆柱</button></div>
+  </section>
+</section>
+<script>
+(() => {
+  const root=document.getElementById('overviewLesson');
+  const glyphs={
+    triangle:['三角形','<path d="M12 3 22 20H2Z" fill="#e8c783"/>'],
+    rect:['长方形','<rect x="2" y="6" width="20" height="13" fill="#b2d5c2"/>'],
+    square:['正方形','<rect x="4" y="4" width="16" height="16" fill="#eac887"/>'],
+    polygon:['正六边形','<path d="M7 3.34h10L22 12l-5 8.66H7L2 12Z" fill="#9fcfc4"/>'],
+    circle:['圆','<circle cx="12" cy="12" r="9" fill="#edca87"/>'],
+    sector:['扇形','<path d="M5 19 6 4a15 15 0 0 1 13 13Z" fill="#afd1be"/>'],
+    cube:['正方体','<path d="m2 7 10-5 10 5-10 6Z" fill="#bcd9c7"/><path d="m2 7 10 6v10L2 17Z" fill="#efca8c"/><path d="m12 13 10-6v10l-10 6Z" fill="#84bbb0"/>'],
+    cuboid:['长方体','<path d="m1 9 14-6 8 3-14 7Z" fill="#cfdec7"/><path d="m1 9 8 4v8l-8-4Z" fill="#e8c686"/><path d="m9 13 14-7v8L9 21Z" fill="#8fbfae"/>'],
+    prism:['棱柱','<path d="m2 18 6-13 6 13Z" fill="#dfca9a"/><path d="m8 5 7-3 7 13-8 3Z" fill="#9ec6b5"/>'],
+    pyramid:['棱锥','<path d="m12 2 10 15-9 6Z" fill="#e8ca92"/><path d="M12 2 2 16l11 7Z" fill="#a8cabb"/>'],
+    frustum_poly:['棱台','<path d="m6 6 9-4 5 4-9 4Z" fill="#d7dfc5"/><path d="m6 6 5 4-2 10-7-4Z" fill="#ecc987"/><path d="m11 10 9-4 3 12-14 2Z" fill="#94b9a6"/>'],
+    cylinder:['圆柱','<path d="M4 5v14c0 5 16 5 16 0V5" fill="#9ac4ae"/><ellipse cx="12" cy="5" rx="8" ry="3" fill="#e8ca94"/>'],
+    cone:['圆锥','<path d="M12 2 2 18c0 5 20 5 20 0Z" fill="#eac58c"/>'],
+    frustum_circ:['圆台','<path d="m7 5-5 14c0 5 20 5 20 0L17 5Z" fill="#a6c7b4"/><ellipse cx="12" cy="5" rx="5" ry="2" fill="#edcf9a"/>'],
+    sphere:['球','<circle cx="12" cy="12" r="9" fill="#a6cfbc"/><path d="M3 12q7 7 18 0m-9-9q-6 9 0 18" fill="none" stroke="#689784"/>']
+  };
+  function populate(group){
+    const family=group.closest('[data-family]').dataset.family;
+    for(const key of group.dataset.shapes.split(' ')){
+      const [name,figure]=glyphs[key];
+      const button=document.createElement('button');
+      button.type='button';button.className='ov-shape';
+      button.innerHTML='<svg viewBox="0 0 24 24" stroke="#48675a" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true">'+figure+'</svg><span>'+name+'</span>';
+      button.onclick=()=>window.goGeometry(family,key);
+      group.append(button);
+    }
+  }
+  root.querySelectorAll('.ov-shape-list').forEach(populate);
+  const classification={
+    form:[['柱体','cube cuboid prism cylinder'],['锥体','pyramid cone'],['台体','frustum_poly frustum_circ'],['球','sphere']],
+    surface:[['多面体','cube cuboid prism pyramid frustum_poly'],['表面含曲面的几何体','cylinder cone frustum_circ sphere']]
+  };
+  const solidGroups=root.querySelector('.ov-solid-groups');
+  function classify(mode){
+    solidGroups.dataset.sort=mode;
+    solidGroups.replaceChildren();
+    for(const [name,keys] of classification[mode]){
+      const group=document.createElement('div'),label=document.createElement('h4'),items=document.createElement('div');
+      group.className='ov-group';label.textContent=name;
+      items.className='ov-shape-list';items.dataset.shapes=keys;
+      group.append(label,items);solidGroups.append(group);
+      populate(items);
+    }
+    root.querySelectorAll('.ov-sort button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.sort===mode)));
+  }
+  root.querySelectorAll('.ov-sort button').forEach(button=>{button.onclick=()=>classify(button.dataset.sort);});
+  classify('form');
+  const art=root.querySelector('.ov-art'),copy=root.querySelector('.ov-copy'),launch=copy.querySelector('.ov-open');
+  const examples={
+    body:['整个罐子的形状接近圆柱','把商标、花纹和材料略去，只保留罐子的形状，就能抽象出一个圆柱。','观察圆柱','solid','cylinder'],
+    lid:['罐盖的面是圆形的','把罐盖的平面印在纸上，会留下圆形的印迹。这个图形的各部分都在同一平面内。','观察圆','plane','circle']
+  };
+  function choose(part){
+    const [title,description,action,family,key]=examples[part];
+    art.dataset.part=part;
+    root.querySelectorAll('.ov-tabs button').forEach(button=>button.setAttribute('aria-pressed',String(part===button.dataset.part)));
+    copy.querySelector('h3').textContent=title;copy.querySelector('p').textContent=description;
+    launch.textContent=action;launch.onclick=()=>window.goGeometry(family,key);
+  }
+  root.querySelectorAll('.ov-tabs button').forEach(button=>{button.onclick=()=>choose(button.dataset.part);});
+  choose('body');
+})();
+</script>
+
+<style>
+#planeLesson{--pl-border:#d3e1d9;--pl-ink:#2e4a43;--pl-mint:#e4f1e8;--pl-teal:#186d60;--pl-amber:#e6ae56;display:grid;grid-template-columns:clamp(148px,15vw,210px) minmax(0,1fr);gap:16px;color:var(--pl-ink);align-items:start}
+#planeLesson[hidden]{display:none}
+#planeLesson .pl-picker,#planeLesson .pl-study{border:1px solid var(--pl-border);border-radius:13px;background:white;overflow:hidden}
+#planeLesson h2,#planeLesson h3,#planeLesson p{margin:0}
+#planeLesson .pl-picker h2{font-size:18px;padding:15px 17px;border-bottom:1px solid var(--pl-border)}
+#planeLesson button{font:inherit;cursor:pointer}
+#planeLesson .pl-list{display:grid;gap:3px;padding:8px}
+#planeLesson .pl-choice{width:100%;display:flex;align-items:center;gap:10px;border:1px solid transparent;border-radius:7px;padding:8px 10px;text-align:left;background:white;color:#2b4540;font-size:15px;font-weight:580}
+#planeLesson .pl-choice:hover{background:#f1f6f3}
+#planeLesson .pl-choice[aria-pressed=true]{background:var(--pl-mint);border-color:#a6cec0;color:#155c51}
+#planeLesson .pl-choice[aria-pressed=true]:after{content:'';width:6px;height:6px;border-radius:50%;background:#177260;margin-left:auto}
+#planeLesson .pl-choice svg{width:26px;height:24px;flex:none}
+#planeLesson .pl-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 18px;border-bottom:1px solid var(--pl-border)}
+#planeLesson .pl-head h2{font-size:23px;margin:0}
+#planeLesson .pl-kind{color:#5b7066;font-size:14px}
+#planeLesson .pl-work{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(235px,1fr)}
+#planeLesson .pl-geometry{min-width:0}
+#planeLesson .pl-board{background-color:#eff5ee;background-image:linear-gradient(#92ae942e 1px,transparent 1px),linear-gradient(90deg,#92ae942e 1px,transparent 1px);background-size:22px 22px;display:grid;place-items:center;min-height:225px;padding:8px 12px}
+#planeLesson .pl-board>svg{display:block;width:100%;height:clamp(210px,32vh,315px);max-width:540px}
+#planeLesson .pl-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:11px 16px}
+#planeLesson .pl-controls>span{font-size:14px;color:#536961;margin-right:4px}
+#planeLesson .pl-toggle{border:1px solid #c7d8cc;border-radius:6px;background:white;color:var(--pl-ink);padding:5px 11px;font-size:14px}
+#planeLesson .pl-toggle[aria-pressed=true]{background:#fff0d2;border-color:#ceaa6c;color:#704b22;font-weight:650}
+#planeLesson .pl-info{border-left:1px solid var(--pl-border);padding:20px clamp(15px,2vw,27px);align-self:stretch}
+#planeLesson .pl-info h3{font-size:16px;font-weight:680;color:#215c50}
+#planeLesson .pl-info p{line-height:1.65;color:#365047;font-size:16px;margin-top:7px}
+#planeLesson .pl-info hr{border:0;border-top:1px solid var(--pl-border);margin:18px 0}
+#planeLesson .pl-footer{padding:12px 17px;background:#fbfcfa;border-top:1px solid var(--pl-border);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#planeLesson .pl-footer h3{font-size:15px;color:#49655b;margin:0 5px 0 0}
+#planeLesson .pl-link{border:1px solid #c3d8cb;border-radius:6px;padding:6px 10px;color:#165c50;background:#eff6f0;font-size:14px;font-weight:580}
+#planeLesson .pl-link:hover{background:#e2efe5;border-color:#93b6a2}
+@media(max-width:880px){#planeLesson{grid-template-columns:1fr;gap:9px}#planeLesson .pl-picker h2{display:none}#planeLesson .pl-list{display:flex;overflow-x:auto;padding:5px}#planeLesson .pl-choice{width:auto;flex:none;padding:5px 8px;gap:5px}#planeLesson .pl-choice[aria-pressed=true]:after{display:none}#planeLesson .pl-choice svg{width:22px}}
+@media(max-width:650px){#planeLesson .pl-work{grid-template-columns:1fr}#planeLesson .pl-info{border-left:none;border-top:1px solid var(--pl-border);padding:12px 14px}#planeLesson .pl-info hr{margin:10px 0}#planeLesson .pl-info p{font-size:15px;margin-top:4px}#planeLesson .pl-board{min-height:0}#planeLesson .pl-board>svg{height:185px}#planeLesson .pl-controls{padding:8px 12px}#planeLesson .pl-head{padding:10px 14px}#planeLesson .pl-head h2{font-size:20px}#planeLesson .pl-footer{padding:10px 13px;gap:6px}}
+</style>
+<section hidden id="planeLesson" aria-label="平面图形探究">
+  <aside class="pl-picker"><h2>选择平面图形</h2><div class="pl-list" role="group" aria-label="平面图形"></div></aside>
+  <section class="pl-study">
+    <div class="pl-head"><h2 class="pl-title"></h2><span class="pl-kind"></span></div>
+    <div class="pl-work">
+      <div class="pl-geometry"><div class="pl-board"></div><div class="pl-controls" role="group" aria-label="图形观察内容"><span>图上标出</span></div></div>
+      <div class="pl-info">
+        <h3>图形特征</h3><p class="pl-definition"></p><hr>
+        <h3 class="pl-observe-title"></h3><p class="pl-observe" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="pl-footer"><h3>在立体图形中找一找</h3><div class="pl-related" style="display:contents"></div></div>
+  </section>
+</section>
+<script>
+(() => {
+  'use strict';
+  const root=document.getElementById('planeLesson');
+  const sel=s=>root.querySelector(s);
+  const rectLink=['长方体的前面','cuboid','front'];
+  const cubeLink=['正方体的前面','cube','front'];
+  const regularHex=Array.from({length:6},(_,i)=>{
+    const angle=i*Math.PI/3;
+    return [180+92*Math.cos(angle),104+92*Math.sin(angle)];
+  });
+  const shapes={
+    square:{name:'正方形',kind:'四边形',description:'四条边相等，四个角都是直角。正方形也是一种特殊的长方形。',points:[[103,27],[257,27],[257,181],[103,181]],
+      studies:{edge:['边','四条边标有相同的短线，表示它们的长度都相等。'],point:['顶点','沿着轮廓依次走过 A、B、C、D，共有四个顶点。'],angle:['角','每个小方框标记一个直角。这个图形的四个角都是 90°。']},
+      links:[cubeLink,['正四棱锥的底面','pyramid','bottom']]},
+    rect:{name:'长方形',kind:'四边形',description:'四个角都是直角，两组对边分别相等。',points:[[67,45],[293,45],[293,163],[67,163]],
+      studies:{edge:['边','比较相对的两条边：标有一条短线的两边等长，标有两条短线的两边也等长。'],point:['顶点','两个相邻边相接处是顶点。图中的四个顶点依次记作 A、B、C、D。'],angle:['角','即使长和宽发生变化，只要仍是长方形，四个角就都保持直角。']},
+      links:[rectLink,['直三棱柱的侧面','prism','front'],['圆柱侧面展平','cylinder','net']]},
+    triangle:{name:'三角形',kind:'多边形',description:'由三条线段首尾顺次相接围成，有三条边、三个顶点和三个内角。',points:[[62,168],[286,168],[156,30]],
+      studies:{edge:['边','图中三条线段首尾相接，围成一个封闭的三角形。'],point:['顶点','三个顶点分别记作 A、B、C。每个顶点都有两条边相接。'],angle:['角','每一对相邻边都在图形内部形成一个角。图中三段小圆弧分别标出了这三个内角。']},
+      links:[['直三棱柱的底面','prism','top'],['正四棱锥的侧面','pyramid','front']]},
+    circle:{name:'圆',kind:'含曲线的图形',description:'圆周上各点到圆心 O 的距离都相等。圆周和它围成的内部组成图中的圆形。',
+      studies:{radius:['半径','连接圆心 O 与圆周上一点 A，线段 OA 是半径。同一个圆的所有半径都相等。'],diameter:['直径','线段 AB 的两个端点都在圆周上，并且经过圆心 O。它的长度等于两条半径的长度之和。'],rim:['圆周','深色曲线是完整的圆周。沿着它走一圈，会回到出发的位置。']},
+      links:[['圆柱的底面','cylinder','top'],['圆锥的底面','cone','bottom'],['球的截面','sphere','section']]},
+    sector:{name:'扇形',kind:'含曲线的图形',description:'由两条半径和这两条半径所夹的一段圆弧围成。图中画的是一个小于半圆的扇形。',
+      studies:{radius:['半径','OA 和 OB 是同一个圆的两条半径，它们等长，也是这个扇形的两条直边。'],arc:['圆弧','从 A 沿着弯曲的边走到 B，这一段曲线叫作弧。'],angle:['圆心角','两条半径 OA 和 OB 在圆心 O 处形成圆心角。图中标出的这个角为 120°。']},
+      links:[['圆锥侧面展平','cone','net']]},
+    polygon:{name:'正六边形',kind:'多边形',description:'六条边都相等、六个内角也都相等的六边形，叫作正六边形。',points:regularHex,
+      studies:{edge:['边','从任意一条边开始，沿着图形围一圈会数到六条边。每条边上的相同记号表示等长。'],point:['顶点','六个顶点依次记作 A、B、C、D、E、F。'],angle:['角','每个顶点处都有一个内角。正六边形的六个内角都等于 120°。']},
+      links:[['正六棱柱的底面','prism','regular']]}
+  };
+  const line=(a,b,cls)=>'<path d="M'+a.join(' ')+'L'+b.join(' ')+'" '+cls+'/>';
+  const label=(xy,txt)=>'<text x="'+xy[0]+'" y="'+xy[1]+'" dominant-baseline="central" text-anchor="middle" font-size="15" font-family="Arial,sans-serif" font-style="italic" fill="#23473e" stroke="none">'+txt+'</text>';
+  const dot=(xy)=>'<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="4.4" fill="#ad6824" stroke="#fff" stroke-width="1.3"/>';
+  const asPoint=a=>a.map(n=>Number(n.toFixed(2)));
+  const norm=(a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],length=Math.hypot(x,y);return [x/length,y/length];};
+  const shift=(p,u,k)=>[p[0]+u[0]*k,p[1]+u[1]*k];
+  const border='fill="none" stroke="#214f48" stroke-width="3" stroke-linecap="round"';
+  const ink='fill="none" stroke="#aa6124" stroke-width="3" stroke-linecap="round"';
+  function onEdge(a,b,n){
+    const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2],t=norm(a,b),normal=[-t[1],t[0]];
+    return Array.from({length:n},(_,i)=>{
+      const c=shift(mid,t,(i-(n-1)/2)*5);
+      return line(shift(c,normal,-4.8),shift(c,normal,4.8),ink);
+    }).join('');
+  }
+  function polygonDiagram(key,mode,mini){
+    const pts=shapes[key].points, n=pts.length;
+    let out='<polygon points="'+pts.map(p=>asPoint(p).join(',')).join(' ')+'" fill="#f6d392" stroke="#29594e" stroke-width="'+(mini?8:2.4)+'" stroke-linejoin="round"/>';
+    if(mini)return out;
+    const middle=pts.reduce((a,p)=>[a[0]+p[0]/n,a[1]+p[1]/n],[0,0]);
+    const rightAngle=key==='rect'||key==='square';
+    pts.forEach((p,i)=>{
+      const next=pts[(i+1)%n],prev=pts[(i+n-1)%n];
+      if(mode==='point'){
+        const dir=norm(middle,p);
+        out+=dot(p)+label(shift(p,dir,14),String.fromCharCode(65+i));
+      }else if(mode==='edge'){
+        out+=line(p,next,border);
+        if(key!=='triangle')out+=onEdge(p,next,key==='rect'&&i%2?2:1);
+      }else{
+        const u=norm(p,prev),v=norm(p,next),r=rightAngle?11:16;
+        const a=shift(p,u,r),b=shift(p,v,r),c=shift(a,v,r);
+        const d=rightAngle?'M'+a.join(' ')+'L'+c.join(' ')+'L'+b.join(' '):'M'+a.join(' ')+'A'+r+' '+r+' 0 0 '+(u[0]*v[1]-u[1]*v[0]>0?1:0)+' '+b.join(' ');
+        out+='<path d="'+d+'" '+ink+'/>';
+      }
+    });
+    return out;
+  }
+  function radialDiagram(key,mode,mini){
+    const isCircle=key==='circle',o=isCircle?[180,105]:[180,145],r=isCircle?76:99;
+    const a=isCircle?[256,105]:[o[0]-r*Math.sqrt(3)/2,o[1]-r/2], b=isCircle?[104,105]:[o[0]+r*Math.sqrt(3)/2,o[1]-r/2];
+    const arc='M'+a.join(' ')+'A'+r+' '+r+' 0 0 1 '+b.join(' ');
+    const boundary=mini?8:2.4;
+    let out=isCircle?'<circle cx="180" cy="105" r="76" fill="#f6d392" stroke="#29594e" stroke-width="'+boundary+'"/>':'<path d="'+arc+' L'+o.join(' ')+'Z" fill="#f6d392" stroke="#29594e" stroke-width="'+boundary+'" stroke-linejoin="round"/>';
+    if(mini)return out;
+    if(mode==='rim')return '<circle cx="180" cy="105" r="76" fill="#f6d392" stroke="#9e5d22" stroke-width="4"/>';
+    if(mode==='arc')out+='<path d="'+arc+'" '+ink+'/>';
+    if(mode==='angle')out+='<path d="M164.41 136 A18 18 0 0 1 195.59 136" '+ink+'/>'+label([180,112],'120°');
+    if(mode==='radius'||mode==='diameter'){
+      out+=line(o,a,ink);
+      if(!isCircle||mode==='diameter')out+=line(o,b,ink);
+    }
+    out+=dot(o)+label([o[0],o[1]+13],'O')+dot(a)+label([a[0]+(isCircle?12:-13),a[1]-4],'A');
+    if(!isCircle||mode==='diameter')out+=dot(b)+label([b[0]+(isCircle?-13:13),b[1]-4],'B');
+    return out;
+  }
+  function graphic(key,mode,mini=false){
+    const item=shapes[key], diagram=item.points?polygonDiagram(key,mode,mini):radialDiagram(key,mode,mini);
+    const attr=mini?'aria-hidden="true"':'role="img" aria-label="'+item.name+'：'+item.studies[mode][0]+'"';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(mini?'53 0 254 210':'0 0 360 210')+'" '+attr+'>'+diagram+'</svg>';
+  }
+  let current='square',focus='edge';
+  function draw(){
+    const item=shapes[current];
+    sel('.pl-board').innerHTML=graphic(current,focus);
+    sel('.pl-observe-title').textContent='观察'+item.studies[focus][0];
+    sel('.pl-observe').textContent=item.studies[focus][1];
+    root.querySelectorAll('.pl-toggle').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.focus===focus)));
+  }
+  function choose(key){
+    if(!Object.prototype.hasOwnProperty.call(shapes,key))return;
+    current=key;const item=shapes[key];
+    focus=Object.keys(item.studies)[0];
+    sel('.pl-title').textContent=item.name;sel('.pl-kind').textContent=item.kind;
+    sel('.pl-definition').textContent=item.description;
+    root.querySelectorAll('.pl-choice').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===key)));
+    const controls=sel('.pl-controls');
+    controls.querySelectorAll('button').forEach(b=>b.remove());
+    for(const [part,entry] of Object.entries(item.studies)){
+      const btn=document.createElement('button');
+      btn.type='button';btn.className='pl-toggle';btn.dataset.focus=part;btn.textContent=entry[0];
+      btn.onclick=()=>{focus=part;draw();};controls.append(btn);
+    }
+    const related=sel('.pl-related');related.replaceChildren();
+    for(const [title,model,part] of item.links){
+      const btn=document.createElement('button');
+      btn.type='button';btn.className='pl-link';btn.textContent=title;
+      btn.onclick=()=>{
+        const options=part==='net'?{mode:'net'}:part==='regular'?{mode:'net',variant:'regular'}:{mode:'faces',part};
+        if(options.mode==='net' && !options.variant)window.enterNetLesson(model);
+        else window.goGeometry('solid',model,options);
+      };
+      related.append(btn);
+    }
+    draw();
+  }
+  for(const [key,item] of Object.entries(shapes)){
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='pl-choice';btn.dataset.key=key;
+    btn.innerHTML=graphic(key,Object.keys(item.studies)[0],true)+'<span>'+item.name+'</span>';
+    btn.onclick=()=>choose(key);sel('.pl-list').append(btn);
+  }
+  choose(current);
+  window.PlaneLesson={currentKey(){return current;},show(key){if(key)choose(key);root.hidden=false;},hide(){root.hidden=true;}};
+})();
+</script>
+
+<style>
+#pairLesson{--pair-mint:#e9f2ec;--pair-amber:#f5c77e;--pair-edge:#365b58;--pair-rule:#d5e0db;display:grid;grid-template-columns:clamp(152px,14vw,205px) minmax(0,1fr);gap:16px;align-items:start}
+#pairLesson[hidden]{display:none}
+#pairLesson .pair-picker,#pairLesson .pair-study{background:white;border:1px solid var(--pair-rule);border-radius:13px;overflow:hidden}
+#pairLesson .pair-picker{padding-bottom:10px}
+#pairLesson .pair-picker h2{margin:0 0 6px;padding:16px 17px;border-bottom:1px solid var(--pair-rule);font-size:18px}
+#pairLesson .pair-list{padding:0 8px}
+#pairLesson .pair-choice{border:1px solid transparent;width:100%;padding:7px 9px;border-radius:7px;display:flex;align-items:center;gap:10px;background:white;color:#283f43;text-align:left;font-size:15px;font-weight:560}
+#pairLesson .pair-choice svg{width:31px;height:29px;flex-shrink:0}
+#pairLesson .pair-choice:hover{background:#f1f6f2}
+#pairLesson .pair-choice[aria-pressed=true]{background:#e1f0e7;border-color:#afd0bd;color:#155d51}
+#pairLesson .pair-choice[aria-pressed=true]:after{content:'';margin-left:auto;border-radius:50%;height:6px;width:6px;background:#1e8069}
+#pairLesson .pair-head{padding:16px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#pairLesson .pair-name{font-size:22px;line-height:1.3;margin:0}
+#pairLesson .pair-example{font-size:14px;color:#526863}
+#pairLesson .pair-board{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--pair-rule)}
+#pairLesson .pair-pane{background-color:#eef5f0;background-image:linear-gradient(#89ad9e26 1px,transparent 1px),linear-gradient(90deg,#89ad9e26 1px,transparent 1px);background-size:22px 22px;padding:14px 18px 16px;min-width:0}
+#pairLesson .pair-pane+.pair-pane{border-left:1px solid var(--pair-rule);background-color:#fcf8ee;background-image:linear-gradient(#bbab8120 1px,transparent 1px),linear-gradient(90deg,#bbab8120 1px,transparent 1px)}
+#pairLesson .pair-pane h3{font-size:14px;color:#306359;line-height:1.4;margin:0}
+#pairLesson .pair-pane+.pair-pane h3{color:#78562c}
+#pairLesson .pair-diagram{height:clamp(155px,24vh,245px);display:flex;align-items:center;justify-content:center}
+#pairLesson .pair-diagram>svg{height:100%;width:100%;overflow:visible}
+#pairLesson .pair-caption{font-size:17px;font-weight:680;text-align:center;margin:2px 0 0}
+#pairLesson .pair-control{padding:14px 20px 2px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#pairLesson .pair-control>span{font-size:14px;color:#516965;margin-right:4px}
+#pairLesson .pair-tab{padding:5px 11px;border-radius:6px;border:1px solid #cfdbd4;background:white;font-size:14px;color:#324e48}
+#pairLesson .pair-tab[aria-pressed=true]{background:#fdf0d6;color:#724e24;border-color:#d7b575;font-weight:650}
+#pairLesson .pair-connection{padding:12px 20px 15px;margin:0;line-height:1.65;font-size:16px;color:#283f43;min-height:3.4em}
+#pairLesson .pair-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 20px;border-top:1px solid var(--pair-rule);background:#fbfcfa}
+#pairLesson .pair-summary{font-size:14px;line-height:1.6;color:#47615b;margin:0}
+#pairLesson .pair-action{font-size:15px;font-weight:650;background:#126e61;border:1px solid #126e61;color:white;padding:8px 15px;border-radius:7px;white-space:nowrap}
+#pairLesson .pair-action:hover{background:#0c574d}
+#pairLesson .pair-reverse{border-top:1px solid var(--pair-rule);padding:0 20px}
+#pairLesson .pair-reverse summary{padding:12px 0;cursor:pointer;color:#1d6155;font-size:15px;font-weight:650}
+#pairLesson .pair-reverse summary:focus-visible{outline-offset:-2px}
+#pairLesson .pair-forms,#pairLesson .pair-examples{display:flex;gap:6px;flex-wrap:wrap}
+#pairLesson .pair-form,#pairLesson .pair-example-link{display:inline-flex;align-items:center;gap:5px;border:1px solid #cadad0;border-radius:6px;padding:5px 10px;background:white;color:#314d46;font-size:14px}
+#pairLesson .pair-form svg{width:19px;height:17px;flex:none}
+#pairLesson .pair-form[aria-pressed=true]{background:#faecd3;border-color:#cca768;color:#734d20;font-weight:650}
+#pairLesson .pair-example-link{background:#f3f8f4;border-color:#d4e0d8}
+#pairLesson .pair-example-link[aria-pressed=true]{background:#dceee4;border-color:#82b8a2;color:#145e4e}
+#pairLesson .pair-reverse-note{font-size:14px;color:#47615b;line-height:1.6;margin:10px 0 7px}
+#pairLesson .pair-examples{margin-bottom:14px}
+@media(max-width:880px){#pairLesson{grid-template-columns:1fr;gap:10px}#pairLesson .pair-picker{padding:5px}#pairLesson .pair-picker h2{display:none}#pairLesson .pair-list{padding:0;display:flex;overflow-x:auto;gap:2px}#pairLesson .pair-choice{padding:3px 8px;width:auto;flex-shrink:0;gap:4px;font-size:14px}#pairLesson .pair-choice svg{width:24px}#pairLesson .pair-choice[aria-pressed=true]:after{display:none}}
+@media(max-width:550px){#pairLesson .pair-head{padding:12px;gap:4px}#pairLesson .pair-name{font-size:19px}#pairLesson .pair-example{font-size:13px}#pairLesson .pair-pane{padding:9px 5px 10px}#pairLesson .pair-pane h3{margin-left:5px;font-size:12px}#pairLesson .pair-diagram{height:clamp(105px,29vw,153px)}#pairLesson .pair-caption{font-size:14px}#pairLesson .pair-control{padding:10px 10px 0;gap:5px}#pairLesson .pair-control>span{font-size:12px}#pairLesson .pair-tab{font-size:13px;padding:5px 7px}#pairLesson .pair-connection{padding:10px;font-size:15px}#pairLesson .pair-footer{padding:10px;gap:8px;align-items:flex-start;flex-wrap:wrap}#pairLesson .pair-summary{font-size:13px}#pairLesson .pair-action{font-size:14px}}
+</style>
+<section id="pairLesson" aria-label="立体图形与平面图形的联系" hidden>
+  <aside class="pair-picker"><h2>选择立体图形</h2><div class="pair-list"></div></aside>
+  <section class="pair-study">
+    <div class="pair-head"><h2 class="pair-name"></h2><span class="pair-example"></span></div>
+    <div class="pair-board">
+      <section class="pair-pane"><h3>观察立体图形</h3><div class="pair-diagram pair-solid"></div><p class="pair-caption pair-solid-caption"></p></section>
+      <section class="pair-pane"><h3 class="pair-result-kind"></h3><div class="pair-diagram pair-flat"></div><p class="pair-caption pair-flat-caption"></p></section>
+    </div>
+    <div class="pair-control"><span>选择观察部位</span></div>
+    <p class="pair-connection" aria-live="polite"></p>
+    <details class="pair-reverse"><summary>从平面图形找立体图形</summary>
+      <div class="pair-forms" role="group" aria-label="选择平面图形"></div>
+      <p class="pair-reverse-note"></p>
+      <div class="pair-examples" role="group" aria-label="选择对应的例子"></div>
+    </details>
+    <div class="pair-footer"><p class="pair-summary"></p><button class="pair-action" type="button"></button></div>
+  </section>
+</section>
+<script>
+(() => {
+  'use strict';
+  const root=document.getElementById('pairLesson');
+
+  const get=selector=>root.querySelector(selector);
+  const color={highlight:'#f1c27b',top:'#c4ddca',front:'#a0cabe',side:'#86b4b2',edge:'#345955'};
+  const models={
+    cube:{name:'正方体',example:'想一想一枚骰子',summary:'正方体占据空间，六个面都是大小相同的正方形。',parts:{
+      front:['前面','正方形','square','沿着这个面的四条边描一圈，得到一个正方形的边界。'],
+      top:['上面','正方形','square','正对着上面看，它也是正方形。图上画得倾斜，是为了表现立体形状。'],
+      right:['右面','正方形','square','把骰子向左转，让右面正对着自己，这个面仍然是正方形。']}},
+    cuboid:{name:'长方体',example:'想一想一块长方体橡皮',summary:'长方体有六个面，相对的两个面形状和大小都相同。',parts:{
+      front:['前面','长方形','rectFront','这个长方形的两组边分别对应橡皮的长和高。'],
+      top:['上面','长方形','rectTop','把橡皮平放在纸上，沿底面描出轮廓。上面与底面一样大，都是这样的长方形。'],
+      right:['右面','长方形','rectSide','这个面由橡皮的宽和高决定，比较它和前面的长、宽有什么不同。']}},
+    prism:{name:'直三棱柱',example:'想一想三角柱形的包装盒',summary:'一个直三棱柱由两个全等的三角形底面和三个长方形侧面围成。',parts:{
+      top:['底面','三角形','triangle','上、下两个底面的形状和大小相同。单独看其中一个，它有三条边。'],
+      front:['侧面','长方形','prismRect','选中的侧面有四个直角。沿它的边描一圈，可得到长方形的边界。']}},
+    pyramid:{name:'正四棱锥',example:'想一想方形底的金字塔模型',summary:'正四棱锥的一个正方形底面和四个三角形侧面共同围成立体图形。',parts:{
+      front:['侧面','等腰三角形','iso','侧面的一条边与底面相接。另两条边一样长，都连到棱锥的顶点。'],
+      bottom:['底面','正方形','square','从下方看，四条等长的边围出正方形底面。']}},
+    frustum_poly:{name:'正四棱台',example:'想一想方形台座的形状',summary:'正四棱台有两个大小不同的正方形底面和四个全等的等腰梯形侧面。',parts:{
+      top:['上底面','较小的正方形','smallSquare','正对上底面观察，四条边一样长，四个角都是直角。'],
+      bottom:['下底面','较大的正方形','largeSquare','从下方观察这个台座，底面仍是正方形，边长比上底面的边长大。'],
+      side:['侧面','等腰梯形','trapezoid','把一个侧面摆正。较长的一底靠近台座下方，较短的一底靠近上方，两腰等长。']}},
+    cylinder:{name:'圆柱',example:'想一想一罐直筒形罐头',summary:'圆柱的两个底面都是平面，围在四周的侧面是曲面。',parts:{
+      top:['底面','圆','circle','把罐头直立在纸上，沿底面描出圆周。圆周和它内部的部分组成圆。'],
+      side:['侧面','长方形','cylRect','沿罐身从上到下直剪一刀，把完整的一圈标签摊开，就得到长方形。']}},
+    cone:{name:'圆锥',example:'想一想一块圆锥形积木',summary:'圆锥的底面是圆形的平面，侧面弯曲并收拢到一个顶点。',parts:{
+      bottom:['底面','圆','circle','从下方看圆锥模型，完整的底面是一个圆。'],
+      side:['侧面','扇形','sector','从顶点沿直线剪到底面圆周，摊开侧面，就得到一个扇形。扇形的两条直边一样长。']}},
+    frustum_circ:{name:'圆台',example:'想一想圆台形灯罩的外形',summary:'圆台的两个底面是大小不同的圆。沿侧面上的一条直线剪开并摊平，会得到扇环。',parts:{
+      top:['上底面','较小的圆','smallCircle','正对上底面看，圆周围成一个圆。'],
+      bottom:['下底面','较大的圆','largeCircle','从下方观察，下底面也是圆，它的半径比上底面的半径大。'],
+      side:['侧面','扇环','annularSector','沿着连接上下底面圆周的一条母线剪开展平。所得图形的两段弧分别与上、下底面的圆周等长。']}},
+    sphere:{name:'球',example:'想一想一个实心球',summary:'球是立体图形。用平面切开球，才能在切口处看到圆形的平面。',parts:{
+      surface:['球面','球面不能无损摊平','curved','沿着球的表面摸一圈，各处都是弯曲的。整张球面无法在保持形状和大小的同时铺平。'],
+      section:['从中间切开','圆','circle','沿着经过球心的平面切开实心球。切口上出现一个圆，它是球的截面。']}}
+  };
+  const svg=(body,label)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 158" role="img" aria-label="'+label+'" stroke="'+color.edge+'" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">'+body+'</svg>';
+  const path=(d,fill,extra='')=>'<path d="'+d+'" fill="'+fill+'" '+extra+'/>';
+  const ellipse=(x,y,rx,ry,fill,extra='')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" '+extra+'/>';
+  const fixed=(n)=>Number(n.toFixed(2));
+  function poly(key,part){
+    let base=[[-1,-1],[1,-1],[1,1],[-1,1]],h=1;
+    if(key==='cuboid'){base=[[-1.4,-.65],[1.4,-.65],[1.4,.65],[-1.4,.65]];h=.88;}
+    if(key==='prism'){base=[[-1.15,.72],[1.05,.72],[-.44,-1.06]];h=.89;}
+    if(key==='frustum_poly')h=.82;
+    const topScale=key==='frustum_poly'?.54:1;
+    const corners=base.map(([x,z])=>[x,-h,z]);
+    const peak=key==='pyramid',top=peak?[[0,1.35,0]]:base.map(([x,z])=>[x*topScale,h,z*topScale]);
+    const verts=corners.concat(top),N=base.length;
+    const yaw=.57,pitch=part==='bottom'?-.57:.43;
+    const camera=verts.map(([x,y,z])=>{
+      const depth=x*Math.sin(yaw)+z*Math.cos(yaw);
+      return [x*Math.cos(yaw)-z*Math.sin(yaw),-y*Math.cos(pitch)+depth*Math.sin(pitch),depth*Math.cos(pitch)+y*Math.sin(pitch)];
+    });
+    const xs=camera.map(p=>p[0]),ys=camera.map(p=>p[1]);
+    const xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys);
+    const scale=Math.min(161/(xmax-xmin),126/(ymax-ymin));
+    const all=base.map((_,i)=>i);
+    const polys=[{indices:all,part:'bottom',ink:color.top}];
+    if(!peak) polys.push({indices:all.map(i=>i+N),part:'top',ink:color.top});
+    for(let i=0;i<N;i++){
+      const j=(i+1)%N,faceId=i===(key==='prism'?0:2)?'front':i===1?'right':'other';
+      polys.push({indices:peak?[i,j,N]:[i,j,j+N,i+N],part:faceId,ink:faceId==='front'?color.front:color.side});
+    }
+    const depth=face=>face.indices.reduce((sum,i)=>sum+camera[i][2],0)/face.indices.length;
+    return polys.sort((a,b)=>depth(a)-depth(b)).map(face=>{
+      const points=face.indices.map(i=>[fixed(110+(camera[i][0]-(xmin+xmax)/2)*scale),fixed(79+(camera[i][1]-(ymin+ymax)/2)*scale)].join(',')).join(' ');
+      return '<polygon points="'+points+'" fill="'+((part===face.part || (key==='frustum_poly'&&part==='side'&&face.part==='front'))?color.highlight:face.ink)+'"/>';
+    }).join('');
+  }
+  function rounded(key,part){
+    const hi=color.highlight,light=color.top,shade=color.side;
+    if(key==='frustum_circ'){
+      // Common tangents join the two projected circles, preserving the smooth silhouette.
+      const lower=56,upper=31,tilt=.29,topY=42,bottomY=112;
+      const sin=-tilt*(lower-upper)/(bottomY-topY),cos=Math.sqrt(1-sin*sin);
+      const tangent=(radius,y,sign)=>[fixed(110+sign*radius*cos),fixed(y+tilt*radius*sin)].join(' ');
+      const outline='M'+tangent(upper,topY,-1)+'A31 8.99 0 0 1 '+tangent(upper,topY,1)+
+        'L'+tangent(lower,bottomY,1)+'A56 16.24 0 1 1 '+tangent(lower,bottomY,-1)+'Z';
+      const shell=path(outline,part==='side'?hi:shade);
+      return shell+(part==='bottom'?ellipse(110,bottomY,lower,lower*tilt,hi):
+        ellipse(110,topY,upper,upper*tilt,part==='top'?hi:light));
+    }
+    if(key==='cylinder')return path('M57 39v77c0 26 106 26 106 0V39Z',part==='side'?hi:shade)+ellipse(110,39,53,18,part==='top'?hi:light);
+    if(key==='cone'){
+      if(part==='bottom')return path('M110 15 53 117h114Z',shade)+ellipse(110,117,57,21,hi);
+      return path('M110 16 53 117c0 25 114 25 114 0Z',hi)+path('M53 117c0-23 114-23 114 0','none','stroke-dasharray="4 5" stroke-opacity=".65"');
+    }
+    if(part==='section')return path('M50 79a60 60 0 0 0 120 0c-16 21-100 21-120 0Z',shade)+ellipse(110,79,60,20,hi);
+    return ellipse(110,79,59,59,hi)+path('M51 79c8 18 105 18 118 0','none','stroke-opacity=".55"')+path('M110 20c-28 28-28 91 0 118','none','stroke-opacity=".46"');
+  }
+  function flat(form){
+    const shape=color.highlight;
+    const rectangles={square:[104,104],smallSquare:[62.64,62.64],largeSquare:[116,116],rectFront:[146,91.8],rectTop:[146,67.8],rectSide:[79.8,108],prismRect:[139,112.5],cylRect:[176,61]};
+    if(rectangles[form]){
+      const [w,h]=rectangles[form];return '<rect x="'+(110-w/2)+'" y="'+(79-h/2)+'" width="'+w+'" height="'+h+'" fill="'+shape+'"/>';
+    }
+    if(form==='circle')return ellipse(110,79,55,55,shape);
+    if(form==='smallCircle')return ellipse(110,79,31,31,shape);
+    if(form==='largeCircle')return ellipse(110,79,56,56,shape);
+    if(form==='trapezoid')return path('M48 132 172 132 143.48 26.4 76.52 26.4Z',shape);
+    if(form==='annularSector'){
+      // For frustum radii 56 and 31, the developed arcs retain their circumferences.
+      const slant=Math.hypot(70/Math.sqrt(1-.29*.29),25);
+      const halfAngle=Math.PI*25/slant,outer=106,inner=outer*31/56;
+      const point=(r,sign)=>[fixed(110+sign*r*Math.sin(halfAngle)),fixed(17+r*Math.cos(halfAngle))].join(' ');
+      return path('M'+point(outer,-1)+'A'+outer+' '+outer+' 0 0 0 '+point(outer,1)+
+        'L'+point(inner,1)+'A'+inner+' '+inner+' 0 0 1 '+point(inner,-1)+'Z',shape);
+    }
+    if(form==='triangle')return path('M36 127 184 127 84 7Z',shape);
+    if(form==='iso')return path('M64 137 156 137 110 19.5Z',shape);
+    if(form==='sector')return path('M110 53 190 81A85 85 0 0 1 30 81Z',shape);
+    return path('M55 69q33 3 68-39 4 48 42 69-40 26-85 28-20-21-25-58Z','#b3ccbd')+path('M70 82q32-1 62-32m-48 49q31-1 59-30m-33-24q1 36 30 64','none','stroke-opacity=".6"');
+  }
+  const reverseForms={
+    square:{name:'正方形',icon:'<rect x="4" y="2" width="14" height="14"/>',examples:[['cube','front','正方体的前面'],['pyramid','bottom','正四棱锥的底面'],['frustum_poly','top','正四棱台的上底面']]},
+    rect:{name:'长方形',icon:'<rect x="1" y="4" width="20" height="11"/>',examples:[['cuboid','front','长方体的前面'],['prism','front','直三棱柱的侧面'],['cylinder','side','圆柱侧面剪开后'],['cube','front','正方体的前面']]},
+    tri:{name:'三角形',icon:'<path d="M2 16 10 2 20 16Z"/>',examples:[['prism','top','直三棱柱的底面'],['pyramid','front','正四棱锥的侧面']]},
+    round:{name:'圆',icon:'<circle cx="11" cy="9" r="7.5"/>',examples:[['cylinder','top','圆柱的底面'],['cone','bottom','圆锥的底面'],['sphere','section','经过球心的截面'],['frustum_circ','bottom','圆台的下底面']]}
+  };
+  let searchForm='square';
+  function showReverse(){
+    const form=reverseForms[searchForm];
+    root.querySelectorAll('.pair-form').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.form===searchForm)));
+    get('.pair-reverse-note').textContent=searchForm==='rect'?'正方形也是特殊的长方形。选一个例子，在上方对照。':'哪些地方可以找到'+form.name+'？选一个例子，在上方对照。';
+    const examples=get('.pair-examples');
+    examples.replaceChildren();
+    for(const [key,part,text] of form.examples){
+      const btn=document.createElement('button');
+      btn.type='button';btn.className='pair-example-link';btn.textContent=text;
+      btn.dataset.model=key;btn.dataset.part=part;
+      btn.setAttribute('aria-pressed',String(key===chosen&&part===selected));
+      btn.onclick=()=>{
+        choose(key,part);
+        const board=get('.pair-board');
+        if(board.getBoundingClientRect().top<0) board.scrollIntoView({block:'start'});
+      };
+      examples.append(btn);
+    }
+  }
+  const isRound=key=>['sphere','cone','cylinder','frustum_circ'].includes(key);
+  function solidGraphic(key,part){return isRound(key)?rounded(key,part):poly(key,part);}
+  let chosen='cube', selected='front';
+  function update(){
+    const item=models[chosen],data=item.parts[selected];
+    get('.pair-name').textContent=item.name;
+    get('.pair-example').textContent=item.example;
+    get('.pair-solid').innerHTML=svg(solidGraphic(chosen,selected),item.name+'的'+data[0]);
+    get('.pair-flat').innerHTML=svg(flat(data[2]),data[2]==='curved'?'弯曲的球面示意':data[1]);
+    get('.pair-solid-caption').textContent=selected==='section'?'球切开后的截面':item.name+'的'+data[0];
+    const unroll=selected==='side'&&['cylinder','cone','frustum_circ'].includes(chosen);
+    get('.pair-result-kind').textContent=data[2]==='curved'?'观察局部曲面':unroll?'剪开展平后':selected==='section'?'正对截面看':'正对这个面看';
+    get('.pair-flat-caption').textContent=data[1];
+    get('.pair-connection').textContent=data[3];
+    get('.pair-summary').textContent=item.summary;
+    get('.pair-action').textContent=chosen==='sphere'?'转动观察球面':'展开这个模型';
+    get('.pair-action').onclick=()=>window.enterNetLesson(chosen);
+    const controls=get('.pair-control');
+    controls.querySelectorAll('button').forEach(b=>b.remove());
+    Object.entries(item.parts).forEach(([part,entry])=>{
+      const btn=document.createElement('button');
+      btn.type='button';btn.className='pair-tab';btn.textContent=entry[0];
+      btn.setAttribute('aria-pressed',String(part===selected));
+      btn.onclick=()=>{selected=part;update();get('.pair-tab[aria-pressed="true"]').focus({preventScroll:true});};
+      controls.append(btn);
+    });
+    root.querySelectorAll('.pair-example-link').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.model===chosen&&btn.dataset.part===selected)));
+    root.querySelectorAll('.pair-choice').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.key===chosen)));
+  }
+  function choose(key,part){
+    if(!Object.prototype.hasOwnProperty.call(models,key))return;
+    chosen=key;selected=Object.prototype.hasOwnProperty.call(models[key].parts,part)?part:Object.keys(models[key].parts)[0];update();
+  }
+  for(const [key,item] of Object.entries(models)){
+    const btn=document.createElement('button');btn.className='pair-choice';btn.type='button';btn.dataset.key=key;
+    const graphic=svg(solidGraphic(key,Object.keys(item.parts)[0]),'').replace('role="img" aria-label=""','aria-hidden="true"');
+    btn.innerHTML=graphic+'<span>'+item.name+'</span>';btn.onclick=()=>choose(key);get('.pair-list').append(btn);
+  }
+  for(const [formId,form] of Object.entries(reverseForms)){
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='pair-form';btn.dataset.form=formId;
+    btn.innerHTML='<svg aria-hidden="true" viewBox="0 0 22 18" fill="#edcb8b" stroke="#586e60" stroke-width="1.3">'+form.icon+'</svg><span>'+form.name+'</span>';
+    btn.onclick=()=>{searchForm=formId;showReverse();};
+    get('.pair-forms').append(btn);
+  }
+  showReverse();
+  window.PairLesson={currentPart(){return selected;},show(key,part){if(key)choose(key,part);root.hidden=false;},hide(){root.hidden=true;},currentKey(){return chosen;}};
+  update();
+})();
+</script>
+
+<style>
+#viewLesson{color:var(--ink,#1c3540);background:white;border:1px solid #d5e0db;border-radius:13px;overflow:hidden}
+#viewLesson[hidden]{display:none}
+#viewLesson .vv-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border-bottom:1px solid #d5e0db}
+#viewLesson .vv-head h2{font-size:20px;line-height:1.4}
+#viewLesson .vv-models{display:flex;gap:5px;flex-wrap:wrap}
+#viewLesson button{font:inherit;cursor:pointer}
+#viewLesson .vv-model{border:1px solid #ccdbd5;border-radius:7px;color:#36524c;background:white;padding:6px 11px;font-size:15px}
+#viewLesson .vv-model[aria-pressed=true]{color:#125c50;font-weight:650;background:#e1f1e7;border-color:#98beaa}
+#viewLesson .vv-split{display:grid;grid-template-columns:minmax(230px,.84fr) minmax(0,1.5fr);align-items:stretch}
+#viewLesson .vv-model-panel{display:flex;flex-direction:column;min-width:0;padding:15px 18px 10px;background-color:#edf5ef;background-image:linear-gradient(#a8c5b838 1px,transparent 1px),linear-gradient(90deg,#a8c5b838 1px,transparent 1px);background-size:22px 22px;border-right:1px solid #d5e0db}
+#viewLesson .vv-name{font-size:16px;color:#2d5e55;font-weight:650}
+#viewLesson .vv-object{display:grid;place-items:center;flex:1}
+#viewLesson .vv-object>svg{width:100%;height:clamp(210px,31vh,340px)}
+#viewLesson .vv-side{padding:16px 18px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+#viewLesson .vv-instructions{font-size:15px;line-height:1.65;color:#45635c;margin:0 0 10px}
+#viewLesson .vv-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#viewLesson .vv-card{min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;background:#fbfcf9;border:1px solid #d5dfd7;border-radius:9px;padding:9px 4px;color:#355148}
+#viewLesson .vv-card[aria-pressed=true]{background:#fff5df;border-color:#d3a85c;box-shadow:inset 0 0 0 1px #d3a85c;color:#6c4d1d}
+#viewLesson .vv-card-title{font-size:15px;font-weight:650}
+#viewLesson .vv-card svg{display:block;width:100%;height:auto;max-height:144px}
+#viewLesson .vv-answer{font-size:14px;font-weight:600}
+#viewLesson .vv-reason{margin:12px 0 0;line-height:1.65;font-size:16px;min-height:3.3em;color:#23493f}
+#viewLesson .vv-note{border-top:1px solid #d5e0db;background:#f9fbf8;margin:0;padding:11px 18px;font-size:14px;color:#4b645e;line-height:1.65}
+@media(max-width:940px){#viewLesson .vv-split{grid-template-columns:minmax(180px,.72fr) minmax(0,1.3fr)}#viewLesson .vv-model-panel{padding-inline:10px}#viewLesson .vv-side{padding:10px}#viewLesson .vv-cards{gap:5px}}
+@media(max-width:670px){#viewLesson .vv-head{align-items:flex-start;flex-direction:column;gap:8px;padding:10px}#viewLesson .vv-head h2{font-size:17px}#viewLesson .vv-model{font-size:13px;padding:4px 8px}#viewLesson .vv-models{gap:4px}#viewLesson .vv-split{grid-template-columns:1fr}#viewLesson .vv-model-panel{border-right:0;border-bottom:1px solid #d5e0db;padding:7px 10px}#viewLesson .vv-object>svg{height:158px}#viewLesson .vv-name{font-size:14px}#viewLesson .vv-reason{min-height:0}#viewLesson .vv-note{padding:9px 10px}#viewLesson .vv-card-title,#viewLesson .vv-answer{font-size:13px}}
+</style>
+<section id="viewLesson" aria-label="从三个方向观察立体图形" hidden>
+  <header class="vv-head"><h2>从三个方向看</h2><div class="vv-models" role="group" aria-label="选择观察的立体图形"></div></header>
+  <div class="vv-split">
+    <div class="vv-model-panel"><div class="vv-name"></div><div class="vv-object"></div></div>
+    <div class="vv-side"><p class="vv-instructions">点击一个方向，对照观察箭头和外轮廓。三幅轮廓图的比例相同。</p><div class="vv-cards" role="group" aria-label="选择观察方向"></div><p class="vv-reason" aria-live="polite"></p></div>
+  </div>
+  <p class="vv-note">从一个方向正对着看可以得到视图，这里只画外轮廓。用平面切开立体图形可以看到截面，把可展的表面剪开并摊平可以得到展开图。</p>
+</section>
+<script>
+(() => {
+  'use strict';
+  const root=document.getElementById('viewLesson');
+  const find=selector=>root.querySelector(selector);
+  const models={
+    cube:{name:'正方体',w:84,d:84,h:84},
+    cuboid:{name:'长方体',w:120,d:58,h:82},
+    cylinder:{name:'直圆柱',w:76,d:76,h:102},
+    cone:{name:'直圆锥',w:90,d:90,h:105},
+    sphere:{name:'球',w:88,d:88,h:88}
+  };
+  const directions={front:'正面',left:'左面',top:'上面'};
+  const tip={
+    cube:['正对前面看，外轮廓有四条等长的边和四个直角。','换到左面，仍能看到一个与前面同样大的正方形轮廓。','从上面往下看，外轮廓仍是正方形。三幅轮廓可以完全重合。'],
+    cuboid:['从正面看，轮廓的两条边长分别对应长方体的长和高。','从左面看，轮廓的两条边长分别对应长方体的宽和高。','从上面看，轮廓的两条边长分别对应长方体的长和宽。'],
+    cylinder:['圆柱直立时，正面轮廓的宽等于底面直径，高等于圆柱的高。','绕这根直立的圆柱转到左面，轮廓仍是同样大小的长方形。','从正上方沿轴线看，外轮廓是圆，直径等于底面直径。'],
+    cone:['圆锥直立时，顶点投影在底边中点的正上方，外轮廓是等腰三角形。','从左面看，轮廓仍是等腰三角形，底边长度等于底面直径。','从正上方沿轴线看，底面的圆周形成圆形外轮廓。'],
+    sphere:['从正面看球，外轮廓是圆，轮廓的直径等于球的直径。','从左面看球，圆形外轮廓的大小保持不变。','从上面看球，外轮廓仍然是同样大小的圆。']
+  };
+  let chosen='cuboid', active='front';
+  const pitch=.42,yaw=.56;
+  const sin=Math.sin,cos=Math.cos;
+  function project([x,y,z]){
+    return [180+x*cos(yaw)-y*sin(yaw),119-(x*sin(yaw)+y*cos(yaw))*sin(pitch)-z*cos(pitch)];
+  }
+  const pt=p=>project(p).map(v=>v.toFixed(2)).join(',');
+  const poly=(points,color)=>'<polygon points="'+points.map(pt).join(' ')+'" fill="'+color+'"/>';
+  const light='#c6e1cd',mid='#89bfac',dark='#74a5a5',accent='#efc381';
+  function modelDrawing(){
+    const {name,w,d,h}=models[chosen], a=w/2,b=d/2,c=h/2;
+    let geometry;
+    if(chosen==='cube'||chosen==='cuboid'){
+      geometry=poly([[-a,-b,-c],[a,-b,-c],[a,-b,c],[-a,-b,c]],active==='front'?accent:mid)
+        +poly([[-a,-b,-c],[-a,b,-c],[-a,b,c],[-a,-b,c]],active==='left'?accent:dark)
+        +poly([[-a,-b,c],[a,-b,c],[a,b,c],[-a,b,c]],active==='top'?accent:light);
+    }else if(chosen==='sphere'){
+      geometry='<circle cx="180" cy="119" r="'+a+'" fill="'+mid+'"/><path d="M136 119c6 11 80 11 88 0m-44-44c-22 20-22 67 0 88" fill="none" stroke="#66998f" stroke-dasharray="3 4"/>';
+    }else{
+      const topY=119-c*cos(pitch),bottomY=119+c*cos(pitch),ry=a*sin(pitch);
+      if(chosen==='cylinder'){
+        geometry='<path d="M'+(180-a)+' '+topY+'V'+bottomY+'a'+a+' '+ry+' 0 0 0 '+w+' 0V'+topY+'Z" fill="'+mid+'"/>'
+          +'<ellipse cx="180" cy="'+topY+'" rx="'+a+'" ry="'+ry+'" fill="'+light+'"/>';
+      }else{
+        // The two sides touch the projected base ellipse at its tangent points.
+        const tangentY=-ry*ry/(bottomY-topY),tx=a*Math.sqrt(1-(tangentY/ry)**2);
+        geometry='<path d="M180 '+topY+'L'+(180-tx)+' '+(bottomY+tangentY)+'A'+a+' '+ry+' 0 1 0 '+(180+tx)+' '+(bottomY+tangentY)+'Z" fill="'+mid+'"/>'
+          +'<path d="M'+(180-tx)+' '+(bottomY+tangentY)+'A'+a+' '+ry+' 0 0 1 '+(180+tx)+' '+(bottomY+tangentY)+'" fill="none" stroke="#63978d" stroke-dasharray="3 4"/>';
+      }
+    }
+    let start,end,offset,anchor;
+    if(active==='front'){
+      start=[0,-b-94,-c*.32];end=[0,-b-4,-c*.32];offset=[6,14];anchor='start';
+    }else if(active==='left'){
+      start=[-a-82,0,-c*.32];end=[-a-4,0,-c*.32];offset=[-6,14];anchor='end';
+    }else{
+      start=[0,0,c+53];end=[0,0,c+4];offset=[12,4];anchor='start';
+    }
+    const [sx,sy]=project(start),[ex,ey]=project(end);
+    const shaft='M'+sx+' '+sy+'L'+ex+' '+ey;
+    const arrow='<path d="'+shaft+'" fill="none" stroke="white" stroke-width="6"/><path d="'+shaft+'" stroke="#925c17" stroke-width="3.3" marker-end="url(#vvArrow)"/>'
+      +'<text x="'+(sx+offset[0])+'" y="'+(sy+offset[1])+'" text-anchor="'+anchor+'" fill="#6c4619" stroke="white" stroke-width="3" paint-order="stroke" font-size="15" font-weight="650">'+directions[active]+'</text>';
+    return '<svg role="img" aria-label="'+name+'，从'+directions[active]+'朝箭头方向观察" viewBox="0 0 360 228"><defs><marker id="vvArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="3.8" markerHeight="3.8" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#925c17"/></marker></defs><g stroke="#3e625c" stroke-width="1.8" stroke-linejoin="round">'+geometry+'</g>'+arrow+'</svg>';
+  }
+  function silhouette(direction){
+    const {w,d,h}=models[chosen];
+    const top=direction==='top', width=direction==='left'?d:w, height=top?d:h;
+    const round=['cylinder','cone','sphere'].includes(chosen);
+    let name,drawing;
+    if(chosen==='sphere'||(round&&top)){
+      name='圆';drawing='<circle cx="74" cy="61" r="'+w/2+'"/>';
+    }else if(chosen==='cone'){
+      name='等腰三角形';drawing='<path d="M74 '+(61-height/2)+'L'+(74+width/2)+' '+(61+height/2)+'H'+(74-width/2)+'Z"/>';
+    }else{
+      name=width===height?'正方形':'长方形';
+      drawing='<rect x="'+(74-width/2)+'" y="'+(61-height/2)+'" width="'+width+'" height="'+height+'"/>';
+    }
+    return {name,svg:'<svg aria-hidden="true" viewBox="0 0 148 122"><g fill="#e9cc91" stroke="#806a40" stroke-width="1.7" stroke-linejoin="round">'+drawing+'</g></svg>'};
+  }
+  function render(){
+    const m=models[chosen];
+    find('.vv-name').textContent=(chosen==='cylinder'||chosen==='cone')?m.name+'（直立）':m.name;
+    find('.vv-object').innerHTML=modelDrawing();
+    root.querySelectorAll('.vv-model').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===chosen)));
+    root.querySelectorAll('.vv-card').forEach(b=>{
+      const dir=b.dataset.dir,shape=silhouette(dir);
+      b.setAttribute('aria-pressed',String(dir===active));
+      b.innerHTML='<span class="vv-card-title">从'+directions[dir]+'看</span>'+shape.svg+'<span class="vv-answer">'+shape.name+'</span>';
+    });
+    find('.vv-reason').textContent=tip[chosen][Object.keys(directions).indexOf(active)];
+  }
+  for(const [key,model] of Object.entries(models)){
+    const btn=document.createElement('button');btn.type='button';btn.className='vv-model';btn.dataset.key=key;btn.textContent=model.name;
+    btn.onclick=()=>{chosen=key;render();};find('.vv-models').append(btn);
+  }
+  for(const dir of Object.keys(directions)){
+    const btn=document.createElement('button');btn.type='button';btn.className='vv-card';btn.dataset.dir=dir;
+    btn.onclick=()=>{active=dir;render();};find('.vv-cards').append(btn);
+  }
+  window.ViewLesson={
+    currentKey(){return chosen;},
+    supports(key){return Object.prototype.hasOwnProperty.call(models,key);},
+    show(key){if(Object.prototype.hasOwnProperty.call(models,key))chosen=key;render();root.hidden=false;},
+    hide(){root.hidden=true;}
+  };
+})();
+</script>
+
 <div class="workspace" hidden><aside class="card library" aria-label="选择几何体"><div class="card-head"><h2 class="head-name"><i data-icon="shapes"></i>几何体</h2></div><div class="shape-group" id="poly"><div class="group-label">多面体</div></div><div class="shape-group" id="curved"><div class="group-label">曲面立体</div></div></aside>
 <section class="card model" aria-labelledby="modelTitle"><div class="model-top"><div class="model-name"><h2 id="modelTitle">正方体</h2><span class="focus" id="focus">研究重点</span></div><span class="facts" id="facts"></span></div><div class="stage"><canvas id="stage" aria-label="可拖动旋转的正方体模型" tabindex="0"></canvas><div class="stage-state" id="stageState">立体模型</div><div class="stage-tools"><button id="zoomOut" title="缩小" aria-label="缩小"><i data-icon="minus"></i></button><button id="zoomIn" title="放大" aria-label="放大"><i data-icon="plus"></i></button><button id="reset" title="复位视角" aria-label="复位视角"><i data-icon="reset"></i></button></div><svg class="stage-corner" viewBox="0 0 26 26" aria-hidden="true"><path d="M8 2v16h16M8 18l-6 6" stroke="#507c72" stroke-width="1.3" fill="none"/><circle cx="8" cy="18" r="2" fill="#507c72"/></svg><span class="drag-tip"><i data-icon="orbit"></i>拖动旋转 · 滚轮缩放</span></div>
 <div class="controls"><div id="foldControls"><div class="progress-head"><label for="progress">展开进度</label><output class="readout" id="percent" for="progress">0%</output></div><input class="range" id="progress" type="range" min="0" max="100" value="0" step="1"><div class="ends"><span>完全闭合</span><span>完全展开</span></div><div class="actions"><button id="unfold" class="btn primary"><i data-icon="unfold"></i><span>展开模型</span></button><button id="fold" class="btn"><i data-icon="cube"></i><span>闭合模型</span></button><label class="switch" id="numberWrap"><input type="checkbox" id="numbers" checked>显示面号</label></div></div><p id="sphereMsg" class="sphere-msg" hidden>试着转动球。球面向各个方向弯曲，无法在保持原有长度的同时完整铺平。</p></div></section>
@@ -597,234 +1359,6 @@ window.Solids = (() => {
 })();
 
 </script>
-<style>
-#pairLesson{--pair-mint:#e9f2ec;--pair-amber:#f5c77e;--pair-edge:#365b58;--pair-rule:#d5e0db;display:grid;grid-template-columns:clamp(152px,14vw,205px) minmax(0,1fr);gap:16px;align-items:start}
-#pairLesson[hidden]{display:none}
-#pairLesson .pair-picker,#pairLesson .pair-study{background:white;border:1px solid var(--pair-rule);border-radius:13px;overflow:hidden}
-#pairLesson .pair-picker{padding-bottom:10px}
-#pairLesson .pair-picker h2{margin:0 0 6px;padding:16px 17px;border-bottom:1px solid var(--pair-rule);font-size:18px}
-#pairLesson .pair-list{padding:0 8px}
-#pairLesson .pair-choice{border:1px solid transparent;width:100%;padding:7px 9px;border-radius:7px;display:flex;align-items:center;gap:10px;background:white;color:#283f43;text-align:left;font-size:15px;font-weight:560}
-#pairLesson .pair-choice svg{width:31px;height:29px;flex-shrink:0}
-#pairLesson .pair-choice:hover{background:#f1f6f2}
-#pairLesson .pair-choice[aria-pressed=true]{background:#e1f0e7;border-color:#afd0bd;color:#155d51}
-#pairLesson .pair-choice[aria-pressed=true]:after{content:'';margin-left:auto;border-radius:50%;height:6px;width:6px;background:#1e8069}
-#pairLesson .pair-head{padding:16px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-#pairLesson .pair-name{font-size:22px;line-height:1.3;margin:0}
-#pairLesson .pair-example{font-size:14px;color:#526863}
-#pairLesson .pair-board{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--pair-rule)}
-#pairLesson .pair-pane{background-color:#eef5f0;background-image:linear-gradient(#89ad9e26 1px,transparent 1px),linear-gradient(90deg,#89ad9e26 1px,transparent 1px);background-size:22px 22px;padding:14px 18px 16px;min-width:0}
-#pairLesson .pair-pane+.pair-pane{border-left:1px solid var(--pair-rule);background-color:#fcf8ee;background-image:linear-gradient(#bbab8120 1px,transparent 1px),linear-gradient(90deg,#bbab8120 1px,transparent 1px)}
-#pairLesson .pair-pane h3{font-size:14px;color:#306359;line-height:1.4;margin:0}
-#pairLesson .pair-pane+.pair-pane h3{color:#78562c}
-#pairLesson .pair-diagram{height:clamp(155px,24vh,245px);display:flex;align-items:center;justify-content:center}
-#pairLesson .pair-diagram>svg{height:100%;width:100%;overflow:visible}
-#pairLesson .pair-caption{font-size:17px;font-weight:680;text-align:center;margin:2px 0 0}
-#pairLesson .pair-control{padding:14px 20px 2px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#pairLesson .pair-control>span{font-size:14px;color:#516965;margin-right:4px}
-#pairLesson .pair-tab{padding:5px 11px;border-radius:6px;border:1px solid #cfdbd4;background:white;font-size:14px;color:#324e48}
-#pairLesson .pair-tab[aria-pressed=true]{background:#fdf0d6;color:#724e24;border-color:#d7b575;font-weight:650}
-#pairLesson .pair-connection{padding:12px 20px 15px;margin:0;line-height:1.65;font-size:16px;color:#283f43;min-height:3.4em}
-#pairLesson .pair-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 20px;border-top:1px solid var(--pair-rule);background:#fbfcfa}
-#pairLesson .pair-summary{font-size:14px;line-height:1.6;color:#47615b;margin:0}
-#pairLesson .pair-action{font-size:15px;font-weight:650;background:#126e61;border:1px solid #126e61;color:white;padding:8px 15px;border-radius:7px;white-space:nowrap}
-#pairLesson .pair-action:hover{background:#0c574d}
-#pairLesson .pair-reverse{border-top:1px solid var(--pair-rule);padding:0 20px}
-#pairLesson .pair-reverse summary{padding:12px 0;cursor:pointer;color:#1d6155;font-size:15px;font-weight:650}
-#pairLesson .pair-reverse summary:focus-visible{outline-offset:-2px}
-#pairLesson .pair-forms,#pairLesson .pair-examples{display:flex;gap:6px;flex-wrap:wrap}
-#pairLesson .pair-form,#pairLesson .pair-example-link{display:inline-flex;align-items:center;gap:5px;border:1px solid #cadad0;border-radius:6px;padding:5px 10px;background:white;color:#314d46;font-size:14px}
-#pairLesson .pair-form svg{width:19px;height:17px;flex:none}
-#pairLesson .pair-form[aria-pressed=true]{background:#faecd3;border-color:#cca768;color:#734d20;font-weight:650}
-#pairLesson .pair-example-link{background:#f3f8f4;border-color:#d4e0d8}
-#pairLesson .pair-example-link[aria-pressed=true]{background:#dceee4;border-color:#82b8a2;color:#145e4e}
-#pairLesson .pair-reverse-note{font-size:14px;color:#47615b;line-height:1.6;margin:10px 0 7px}
-#pairLesson .pair-examples{margin-bottom:14px}
-@media(max-width:880px){#pairLesson{grid-template-columns:1fr;gap:10px}#pairLesson .pair-picker{padding:5px}#pairLesson .pair-picker h2{display:none}#pairLesson .pair-list{padding:0;display:flex;overflow-x:auto;gap:2px}#pairLesson .pair-choice{padding:3px 8px;width:auto;flex-shrink:0;gap:4px;font-size:14px}#pairLesson .pair-choice svg{width:24px}#pairLesson .pair-choice[aria-pressed=true]:after{display:none}}
-@media(max-width:550px){#pairLesson .pair-head{padding:12px;gap:4px}#pairLesson .pair-name{font-size:19px}#pairLesson .pair-example{font-size:13px}#pairLesson .pair-pane{padding:9px 5px 10px}#pairLesson .pair-pane h3{margin-left:5px;font-size:12px}#pairLesson .pair-diagram{height:clamp(105px,29vw,153px)}#pairLesson .pair-caption{font-size:14px}#pairLesson .pair-control{padding:10px 10px 0;gap:5px}#pairLesson .pair-control>span{font-size:12px}#pairLesson .pair-tab{font-size:13px;padding:5px 7px}#pairLesson .pair-connection{padding:10px;font-size:15px}#pairLesson .pair-footer{padding:10px;gap:8px;align-items:flex-start;flex-wrap:wrap}#pairLesson .pair-summary{font-size:13px}#pairLesson .pair-action{font-size:14px}}
-</style>
-<section id="pairLesson" aria-label="立体图形与平面图形的联系" hidden>
-  <aside class="pair-picker"><h2>选择立体图形</h2><div class="pair-list"></div></aside>
-  <section class="pair-study">
-    <div class="pair-head"><h2 class="pair-name"></h2><span class="pair-example"></span></div>
-    <div class="pair-board">
-      <section class="pair-pane"><h3>观察立体图形</h3><div class="pair-diagram pair-solid"></div><p class="pair-caption pair-solid-caption"></p></section>
-      <section class="pair-pane"><h3 class="pair-result-kind"></h3><div class="pair-diagram pair-flat"></div><p class="pair-caption pair-flat-caption"></p></section>
-    </div>
-    <div class="pair-control"><span>选择观察部位</span></div>
-    <p class="pair-connection" aria-live="polite"></p>
-    <details class="pair-reverse"><summary>从平面图形找立体图形</summary>
-      <div class="pair-forms" role="group" aria-label="选择平面图形"></div>
-      <p class="pair-reverse-note"></p>
-      <div class="pair-examples" role="group" aria-label="选择对应的例子"></div>
-    </details>
-    <div class="pair-footer"><p class="pair-summary"></p><button class="pair-action" type="button"></button></div>
-  </section>
-</section>
-<script>
-(() => {
-  'use strict';
-  const root=document.getElementById('pairLesson');
-  const workspace=document.querySelector('.workspace');
-  if(workspace) workspace.before(root);
-  const get=selector=>root.querySelector(selector);
-  const color={highlight:'#f1c27b',top:'#c4ddca',front:'#a0cabe',side:'#86b4b2',edge:'#345955'};
-  const models={
-    cube:{name:'正方体',example:'想一想一枚骰子',summary:'正方体占据空间，六个面都是大小相同的正方形。',parts:{
-      front:['前面','正方形','square','沿着这个面的四条边描一圈，得到一个正方形的边界。'],
-      top:['上面','正方形','square','正对着上面看，它也是正方形。图上画得倾斜，是为了表现立体形状。'],
-      right:['右面','正方形','square','把骰子向左转，让右面正对着自己，这个面仍然是正方形。']}},
-    cuboid:{name:'长方体',example:'想一想一块长方体橡皮',summary:'长方体有六个面，相对的两个面形状和大小都相同。',parts:{
-      front:['前面','长方形','rectFront','这个长方形的两组边分别对应橡皮的长和高。'],
-      top:['上面','长方形','rectTop','把橡皮平放在纸上，沿底面描出轮廓。上面与底面一样大，都是这样的长方形。'],
-      right:['右面','长方形','rectSide','这个面由橡皮的宽和高决定，比较它和前面的长、宽有什么不同。']}},
-    prism:{name:'直三棱柱',example:'想一想三角柱形的包装盒',summary:'一个直三棱柱由两个全等的三角形底面和三个长方形侧面围成。',parts:{
-      top:['底面','三角形','triangle','上、下两个底面的形状和大小相同。单独看其中一个，它有三条边。'],
-      front:['侧面','长方形','prismRect','选中的侧面有四个直角。沿它的边描一圈，可得到长方形的边界。']}},
-    pyramid:{name:'正四棱锥',example:'想一想方形底的金字塔模型',summary:'正四棱锥的一个正方形底面和四个三角形侧面共同围成立体图形。',parts:{
-      front:['侧面','等腰三角形','iso','侧面的一条边与底面相接。另两条边一样长，都连到棱锥的顶点。'],
-      bottom:['底面','正方形','square','从下方看，四条等长的边围出正方形底面。']}},
-    cylinder:{name:'圆柱',example:'想一想一罐直筒形罐头',summary:'圆柱的两个底面都是平面，围在四周的侧面是曲面。',parts:{
-      top:['底面','圆','circle','把罐头直立在纸上，沿底面描出圆周。圆周和它内部的部分组成圆。'],
-      side:['侧面','长方形','cylRect','沿罐身从上到下直剪一刀，把完整的一圈标签摊开，就得到长方形。']}},
-    cone:{name:'圆锥',example:'想一想一块圆锥形积木',summary:'圆锥的底面是圆形的平面，侧面弯曲并收拢到一个顶点。',parts:{
-      bottom:['底面','圆','circle','从下方看圆锥模型，完整的底面是一个圆。'],
-      side:['侧面','扇形','sector','从顶点沿直线剪到底面圆周，摊开侧面，就得到一个扇形。扇形的两条直边一样长。']}},
-    sphere:{name:'球',example:'想一想一个实心球',summary:'球是立体图形。用平面切开球，才能在切口处看到圆形的平面。',parts:{
-      surface:['球面','球面不能无损摊平','curved','沿着球的表面摸一圈，各处都是弯曲的。整张球面无法在保持形状和大小的同时铺平。'],
-      section:['从中间切开','圆','circle','沿着经过球心的平面切开实心球。切口上出现一个圆，它是球的截面。']}}
-  };
-  const svg=(body,label)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 158" role="img" aria-label="'+label+'" stroke="'+color.edge+'" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">'+body+'</svg>';
-  const path=(d,fill,extra='')=>'<path d="'+d+'" fill="'+fill+'" '+extra+'/>';
-  const ellipse=(x,y,rx,ry,fill,extra='')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" '+extra+'/>';
-  const fixed=(n)=>Number(n.toFixed(2));
-  function poly(key,part){
-    let base=[[-1,-1],[1,-1],[1,1],[-1,1]],h=1;
-    if(key==='cuboid'){base=[[-1.4,-.65],[1.4,-.65],[1.4,.65],[-1.4,.65]];h=.88;}
-    if(key==='prism'){base=[[-1.15,.72],[1.05,.72],[-.44,-1.06]];h=.89;}
-    const corners=base.map(([x,z])=>[x,-h,z]);
-    const peak=key==='pyramid',top=peak?[[0,1.35,0]]:base.map(([x,z])=>[x,h,z]);
-    const verts=corners.concat(top),N=base.length;
-    const yaw=.57,pitch=peak&&part==='bottom'?-.57:.43;
-    const camera=verts.map(([x,y,z])=>{
-      const depth=x*Math.sin(yaw)+z*Math.cos(yaw);
-      return [x*Math.cos(yaw)-z*Math.sin(yaw),-y*Math.cos(pitch)+depth*Math.sin(pitch),depth*Math.cos(pitch)+y*Math.sin(pitch)];
-    });
-    const xs=camera.map(p=>p[0]),ys=camera.map(p=>p[1]);
-    const xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys);
-    const scale=Math.min(161/(xmax-xmin),126/(ymax-ymin));
-    const all=base.map((_,i)=>i);
-    const polys=[{indices:all,part:'bottom',ink:color.top}];
-    if(!peak) polys.push({indices:all.map(i=>i+N),part:'top',ink:color.top});
-    for(let i=0;i<N;i++){
-      const j=(i+1)%N,faceId=i===(key==='prism'?0:2)?'front':i===1?'right':'other';
-      polys.push({indices:peak?[i,j,N]:[i,j,j+N,i+N],part:faceId,ink:faceId==='front'?color.front:color.side});
-    }
-    const depth=face=>face.indices.reduce((sum,i)=>sum+camera[i][2],0)/face.indices.length;
-    return polys.sort((a,b)=>depth(a)-depth(b)).map(face=>{
-      const points=face.indices.map(i=>[fixed(110+(camera[i][0]-(xmin+xmax)/2)*scale),fixed(79+(camera[i][1]-(ymin+ymax)/2)*scale)].join(',')).join(' ');
-      return '<polygon points="'+points+'" fill="'+(part===face.part?color.highlight:face.ink)+'"/>';
-    }).join('');
-  }
-  function rounded(key,part){
-    const hi=color.highlight,light=color.top,shade=color.side;
-    if(key==='cylinder')return path('M57 39v77c0 26 106 26 106 0V39Z',part==='side'?hi:shade)+ellipse(110,39,53,18,part==='top'?hi:light);
-    if(key==='cone'){
-      if(part==='bottom')return path('M110 15 53 117h114Z',shade)+ellipse(110,117,57,21,hi);
-      return path('M110 16 53 117c0 25 114 25 114 0Z',hi)+path('M53 117c0-23 114-23 114 0','none','stroke-dasharray="4 5" stroke-opacity=".65"');
-    }
-    if(part==='section')return path('M50 79a60 60 0 0 0 120 0c-16 21-100 21-120 0Z',shade)+ellipse(110,79,60,20,hi);
-    return ellipse(110,79,59,59,hi)+path('M51 79c8 18 105 18 118 0','none','stroke-opacity=".55"')+path('M110 20c-28 28-28 91 0 118','none','stroke-opacity=".46"');
-  }
-  function flat(form){
-    const shape=color.highlight;
-    const rectangles={square:[104,104],rectFront:[146,91.8],rectTop:[146,67.8],rectSide:[79.8,108],prismRect:[139,112.5],cylRect:[176,61]};
-    if(rectangles[form]){
-      const [w,h]=rectangles[form];return '<rect x="'+(110-w/2)+'" y="'+(79-h/2)+'" width="'+w+'" height="'+h+'" fill="'+shape+'"/>';
-    }
-    if(form==='circle')return ellipse(110,79,55,55,shape);
-    if(form==='triangle')return path('M36 127 184 127 84 7Z',shape);
-    if(form==='iso')return path('M64 137 156 137 110 19.5Z',shape);
-    if(form==='sector')return path('M110 53 190 81A85 85 0 0 1 30 81Z',shape);
-    return path('M55 69q33 3 68-39 4 48 42 69-40 26-85 28-20-21-25-58Z','#b3ccbd')+path('M70 82q32-1 62-32m-48 49q31-1 59-30m-33-24q1 36 30 64','none','stroke-opacity=".6"');
-  }
-  const reverseForms={
-    square:{name:'正方形',icon:'<rect x="4" y="2" width="14" height="14"/>',examples:[['cube','front','正方体的前面'],['pyramid','bottom','正四棱锥的底面']]},
-    rect:{name:'长方形',icon:'<rect x="1" y="4" width="20" height="11"/>',examples:[['cuboid','front','长方体的前面'],['prism','front','直三棱柱的侧面'],['cylinder','side','圆柱侧面剪开后'],['cube','front','正方体的前面']]},
-    tri:{name:'三角形',icon:'<path d="M2 16 10 2 20 16Z"/>',examples:[['prism','top','直三棱柱的底面'],['pyramid','front','正四棱锥的侧面']]},
-    round:{name:'圆',icon:'<circle cx="11" cy="9" r="7.5"/>',examples:[['cylinder','top','圆柱的底面'],['cone','bottom','圆锥的底面'],['sphere','section','经过球心的截面']]}
-  };
-  let searchForm='square';
-  function showReverse(){
-    const form=reverseForms[searchForm];
-    root.querySelectorAll('.pair-form').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.form===searchForm)));
-    get('.pair-reverse-note').textContent=searchForm==='rect'?'正方形也是特殊的长方形。选一个例子，在上方对照。':'哪些地方可以找到'+form.name+'？选一个例子，在上方对照。';
-    const examples=get('.pair-examples');
-    examples.replaceChildren();
-    for(const [key,part,text] of form.examples){
-      const btn=document.createElement('button');
-      btn.type='button';btn.className='pair-example-link';btn.textContent=text;
-      btn.dataset.model=key;btn.dataset.part=part;
-      btn.setAttribute('aria-pressed',String(key===chosen&&part===selected));
-      btn.onclick=()=>{
-        choose(key,part);
-        const board=get('.pair-board');
-        if(board.getBoundingClientRect().top<0) board.scrollIntoView({block:'start'});
-      };
-      examples.append(btn);
-    }
-  }
-  const isRound=key=>['sphere','cone','cylinder'].includes(key);
-  function solidGraphic(key,part){return isRound(key)?rounded(key,part):poly(key,part);}
-  let chosen='cube', selected='front';
-  function update(){
-    const item=models[chosen],data=item.parts[selected];
-    get('.pair-name').textContent=item.name;
-    get('.pair-example').textContent=item.example;
-    get('.pair-solid').innerHTML=svg(solidGraphic(chosen,selected),item.name+'的'+data[0]);
-    get('.pair-flat').innerHTML=svg(flat(data[2]),data[2]==='curved'?'弯曲的球面示意':data[1]);
-    get('.pair-solid-caption').textContent=selected==='section'?'球切开后的截面':item.name+'的'+data[0];
-    const unroll=selected==='side'&&['cylinder','cone'].includes(chosen);
-    get('.pair-result-kind').textContent=data[2]==='curved'?'观察局部曲面':unroll?'剪开展平后':selected==='section'?'正对截面看':'正对这个面看';
-    get('.pair-flat-caption').textContent=data[1];
-    get('.pair-connection').textContent=data[3];
-    get('.pair-summary').textContent=item.summary;
-    get('.pair-action').textContent=chosen==='sphere'?'转动观察球面':'展开这个模型';
-    get('.pair-action').onclick=()=>window.enterNetLesson(chosen);
-    const controls=get('.pair-control');
-    controls.querySelectorAll('button').forEach(b=>b.remove());
-    Object.entries(item.parts).forEach(([part,entry])=>{
-      const btn=document.createElement('button');
-      btn.type='button';btn.className='pair-tab';btn.textContent=entry[0];
-      btn.setAttribute('aria-pressed',String(part===selected));
-      btn.onclick=()=>{selected=part;update();get('.pair-tab[aria-pressed="true"]').focus({preventScroll:true});};
-      controls.append(btn);
-    });
-    root.querySelectorAll('.pair-example-link').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.model===chosen&&btn.dataset.part===selected)));
-    root.querySelectorAll('.pair-choice').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.key===chosen)));
-  }
-  function choose(key,part){
-    if(!Object.hasOwn(models,key))return;
-    chosen=key;selected=Object.hasOwn(models[key].parts,part)?part:Object.keys(models[key].parts)[0];update();
-  }
-  for(const [key,item] of Object.entries(models)){
-    const btn=document.createElement('button');btn.className='pair-choice';btn.type='button';btn.dataset.key=key;
-    const graphic=svg(solidGraphic(key,Object.keys(item.parts)[0]),'').replace('role="img" aria-label=""','aria-hidden="true"');
-    btn.innerHTML=graphic+'<span>'+item.name+'</span>';btn.onclick=()=>choose(key);get('.pair-list').append(btn);
-  }
-  for(const [formId,form] of Object.entries(reverseForms)){
-    const btn=document.createElement('button');
-    btn.type='button';btn.className='pair-form';btn.dataset.form=formId;
-    btn.innerHTML='<svg aria-hidden="true" viewBox="0 0 22 18" fill="#edcb8b" stroke="#586e60" stroke-width="1.3">'+form.icon+'</svg><span>'+form.name+'</span>';
-    btn.onclick=()=>{searchForm=formId;showReverse();};
-    get('.pair-forms').append(btn);
-  }
-  showReverse();
-  window.PairLesson={show(key){if(key)choose(key);root.hidden=false;},hide(){root.hidden=true;}};
-  update();
-})();
-</script>
-
 <script>
 (() => {
   'use strict';
@@ -964,51 +1498,123 @@ window.Solids = (() => {
     stop();shape=next;openness=0;view.reset();updatePanel();draw();
   }
   const workbench=document.querySelector('.workspace');
-  let lesson;
-  function activate(next,key){
-    const pair=next==='pair';
+  const overview=$('overviewLesson');
+  const sections={
+    geometry:['认识几何图形','从同一个茶叶罐出发，看整体和看一个面，会得到哪些几何图形？'],
+    plane:['平面图形','选一个图形，观察它的边界和标记，再找找它会出现在哪个立体图形上。'],
+    solid:['立体图形','选择模型，观察它的组成、展开过程，或从不同方向看到的轮廓。']
+  };
+  const modes={faces:'solid',net:'folding',views:'views'};
+  let section='geometry',solidMode='faces';
+
+  function solidSelection(){
+    if(solidMode==='net')return shape;
+    if(solidMode==='views')return ViewLesson.currentKey();
+    return PairLesson.currentKey();
+  }
+  function activate(tab,key='',options={}){
     stop();
-    lesson=next;
-    workbench.hidden=pair;
-    if(pair)window.PairLesson.show(key);else window.PairLesson.hide();
-    for(const [id,selected] of [['pairTab',pair],['exploreTab',!pair]]){
-      $(id).classList.toggle('active',selected);
-      if(selected)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current');
-    }
-    $('periodLabel').textContent=pair?'第 01 课时':'第 02 课时';
-    $('lessonTitle').textContent=pair?'立体图形与平面图形':'立体图形的展开与折叠';
-    $('lessonIntro').textContent=pair?'立体图形占据空间，平面图形的各部分都在同一平面内。选一个模型，观察它的面。':'选一幅正方体展开图，预测折起后哪些面相对，再合拢模型验证。';
-    if(!pair){
-      if(key && Object.hasOwn(shapeNames,key)){
-        if(key==='prism')variant='right';
-        setShape(key);
+    section=tab;
+    if(tab==='solid')solidMode=options.mode||'faces';
+    const faces=tab==='solid'&&solidMode==='faces';
+    const nets=tab==='solid'&&solidMode==='net';
+    const views=tab==='solid'&&solidMode==='views';
+    overview.hidden=tab!=='geometry';
+    $('solidModes').hidden=tab!=='solid';
+    workbench.hidden=!nets;
+    if(tab==='plane')PlaneLesson.show(key);else PlaneLesson.hide();
+    if(faces)PairLesson.show(key,options.part);else PairLesson.hide();
+    if(views)ViewLesson.show(key);else ViewLesson.hide();
+    if(nets){
+      if(key && Object.prototype.hasOwnProperty.call(shapeNames,key)){
+        if(key==='prism')variant=options.variant||'right';
+        if(options.fresh||key!==shape||key==='prism')setShape(key);
+        else{updatePanel();draw();}
       }else{updatePanel();draw();}
     }
+    for(const btn of document.querySelectorAll('.top nav [data-topic]')){
+      const selected=btn.dataset.topic===tab;
+      btn.classList.toggle('active',selected);
+      if(selected)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');
+    }
+    for(const btn of $('solidModes').children){
+      btn.setAttribute('aria-pressed',String(btn.dataset.mode===solidMode));
+    }
+    $('lessonTitle').textContent=sections[tab][0];
+    $('lessonIntro').textContent=sections[tab][1];
+    $('quizTab').setAttribute('aria-label','课堂挑战（'+(nets?'展开图':views?'三视图':sections[tab][0])+'）');
   }
-  function navigate(next,key){
-    const hash=next==='net'?'#folding':'#shapes';
-    if(location.hash!==hash)history.pushState(null,'',hash);
-    activate(next,key);
+  function routeHash(tab,key,options){
+    const root=tab==='solid'?modes[options.mode||'faces']:tab;
+    const detail=options.mode==='net'?options.variant:options.part;
+    return '#'+[root,key,detail].filter(Boolean).join('/');
   }
-  window.enterPairLesson=key=>navigate('pair',key);
-  window.enterNetLesson=key=>{
-    navigate('net',key);
-    if(key && key!=='sphere')animate(1);
+  function writeHash(hash,replace=false){
+    if(location.hash===hash)return;
+    try{history[replace?'replaceState':'pushState'](null,'',hash);}
+    catch{/* Embedded viewers may disable changes to the address bar. */}
+  }
+  window.goGeometry=(tab,key='',options={})=>{
+    if(!Object.prototype.hasOwnProperty.call(sections,tab))return;
+    activate(tab,key,options);
+    writeHash(routeHash(tab,key,options));
+    if(window.scrollY>50)window.scrollTo(0,0);
   };
-  function restoreLesson(){activate(location.hash==='#folding'?'net':'pair');}
-  window.addEventListener('hashchange',restoreLesson);
+  function readHash(){
+    const [token,key,detail]=location.hash.slice(1).split('/');
+    if(token==='plane')activate('plane',key);
+    else if(['solid','shapes','folding','views'].includes(token)){
+      const mode=token==='folding'?'net':token==='views'?'views':'faces';
+      activate('solid',key,{mode,part:detail,variant:detail==='regular'||detail==='oblique'?detail:'right'});
+    }else activate('geometry');
+  }
+  window.addEventListener('hashchange',readHash);
+
+  // Keep cross-topic jumps and the browser's Back action on the chosen example.
+  document.addEventListener('click',event=>{
+    const btn=event.target.closest('button');
+    if(!btn)return;
+    if(section==='plane'&&btn.matches('.pl-choice')){
+      writeHash(routeHash('plane',btn.dataset.key,{}),true);
+    }else if(section==='solid'&&btn.matches('.pair-choice,.pair-tab,.pair-example-link,.vv-model,.shape-item,[data-variant]')){
+      const key=solidSelection();
+      const part=solidMode==='faces'?PairLesson.currentPart():undefined;
+      writeHash(routeHash('solid',key,{mode:solidMode,part,variant:key==='prism'&&solidMode==='net'?variant:undefined}),true);
+    }
+  });
+  for(const tab of document.querySelectorAll('.top nav [data-topic]')){
+    tab.onclick=()=>{
+      if(section===tab.dataset.topic)return;
+      const dest=tab.dataset.topic;
+      if(dest==='solid')window.goGeometry(dest,solidSelection(),{mode:solidMode,variant:solidMode==='net'&&shape==='prism'?variant:undefined});
+      else window.goGeometry(dest,dest==='plane'?PlaneLesson.currentKey():'');
+    };
+  }
+  for(const btn of $('solidModes').children){
+    btn.onclick=()=>{
+      const next=btn.dataset.mode;
+      if(next===solidMode)return;
+      let key=solidSelection();
+      if(next==='views'&&!ViewLesson.supports(key))key=ViewLesson.currentKey();
+      window.goGeometry('solid',key,{mode:next});
+    };
+  }
+  window.enterPairLesson=key=>window.goGeometry('solid',key,{mode:'faces'});
+  window.enterNetLesson=key=>{
+    window.goGeometry('solid',key,{mode:'net',fresh:true});
+    if(key!=='sphere')animate(1);
+  };
+
   window.showNet=n=>{
     const picked=CubeLab.nets.find(item=>item.id===n);if(!picked)return;
-    if(lesson!=='net')navigate('net');
+    if(section!=='solid'||solidMode!=='net'||shape!=='cube')window.goGeometry('solid','cube',{mode:'net'});
     stop();shape='cube';net=picked;openness=1;view.reset();updatePanel();draw();
     if(matchMedia('(max-width:670px)').matches)document.querySelector('.model').scrollIntoView({block:'start',behavior:'smooth'});
   };
   $('progress').oninput=e=>{stop();openness=Number(e.target.value)/100;draw();};
   $('unfold').onclick=()=>animate(1);$('fold').onclick=()=>animate(0);$('numbers').onchange=draw;
   $('zoomIn').onclick=()=>view.zoomBy(1.15);$('zoomOut').onclick=()=>view.zoomBy(1/1.15);$('reset').onclick=()=>view.reset();
-  $('pairTab').onclick=()=>navigate('pair');
-  $('exploreTab').onclick=()=>navigate('net');
-  $('quizTab').onclick=()=>{stop();window.openQuiz(lesson);};
+  $('quizTab').onclick=()=>{stop();window.openQuiz(section==='plane'?'plane':section==='solid'&&solidMode!=='faces'?solidMode:'pair');};
   const doc=document,full=$('full');
   const nativeFull=()=>!!(doc.fullscreenElement||doc.webkitFullscreenElement);
   let windowPresentation=false;
@@ -1034,7 +1640,7 @@ window.Solids = (() => {
     if(e.key==='Escape'&&windowPresentation&&!doc.querySelector('dialog[open]')){windowPresentation=false;syncFull();}
   });
   doc.addEventListener('fullscreenchange',syncFull);doc.addEventListener('webkitfullscreenchange',syncFull);
-  restoreLesson();
+  readHash();
 })();
 
 </script>
@@ -1112,7 +1718,28 @@ window.Solids = (() => {
      options:['1 号面','4 号面','6 号面'], answer:2,
      reason:'把 3 号面放在桌面上，2 号面和 6 号面从它两条相对的边立起，折好后正好相对。'}
   ];
+  const planeItems = [
+    {topic:'辨认直径', prompt:'O 是圆心，A、B 在圆周上。图中哪条线段是直径？', plane:'circle',
+     desc:'A、O、B 在同一条水平直线上，A 和 B 是这条直线与圆周的两个交点，O 位于中间。',
+     options:['OA','OB','AB'],answer:2,
+     reason:'AB 的两个端点都在圆周上，并且经过圆心，所以是直径。OA 和 OB 都是半径。'},
+    {topic:'辨认扇形的边界',prompt:'从 O 出发，沿图中扇形的边界走一圈，会依次经过哪些部分？',plane:'sector',
+     desc:'橙色图形的边界从 O 到 A 是直线段，从 A 到 B 是一段圆弧，从 B 到 O 是直线段。O 是圆心。',
+     options:['半径、弧、半径','半径、直径、半径','弧、半径、弧'],answer:0,
+     reason:'从 O 到 A、从 B 到 O 都是半径。从 A 沿弯曲的边走到 B，经过的是一段圆弧。'}
+  ];
+  const viewItems = [
+    {topic:'从正面看圆锥',prompt:'直圆锥的底面水平放置。从正前方水平看，它的外轮廓是什么形状？',viewModel:'cone',
+     desc:'一个底面朝下、顶点朝上的直圆锥。',
+     options:['圆形','等腰三角形','长方形'],answer:1,
+     reason:'从正面看，顶点在底边中点的正上方，两侧轮廓线一样长，形成等腰三角形。'},
+    {topic:'改变观察方向',prompt:'直圆柱的底面水平放置。要让它的外轮廓呈圆形，应从哪个方向观察？',viewModel:'cylinder',
+     desc:'一个直立的圆柱，上下底面水平。',options:['正前方','正左方','正上方'],answer:2,
+     reason:'从正上方沿圆柱的轴线看，底面的圆周形成圆形外轮廓。从正前方或正左方看，外轮廓都是长方形。'}
+  ];
   const groups = {
+    plane:{name:'平面图形',items:planeItems,step:0,answers:[]},
+    views:{name:'从三个方向看立体图形',items:viewItems,step:0,answers:[]},
     pair:{name:'立体图形与平面图形', items:flatAndSolid, step:0, answers:[]},
     net:{name:'正方体展开图', items:netItems, step:0, answers:[]}
   };
@@ -1140,7 +1767,18 @@ window.Solids = (() => {
     fig.innerHTML = '<svg viewBox="0 0 320 144" role="img" aria-label="'+item.desc+'">'+drawing+'</svg>';
   }
 
+  function studyDiagram(item) {
+    const parts={
+      circle:'<circle cx="150" cy="71" r="57" fill="#e1efe4"/><path d="M93 71h114" fill="none"/><g fill="#a16129" stroke="none"><circle cx="93" cy="71" r="3.5"/><circle cx="150" cy="71" r="3.5"/><circle cx="207" cy="71" r="3.5"/></g><g stroke="none" fill="#24493f" font-style="italic" font-size="16"><text x="77" y="77">A</text><text x="145" y="91">O</text><text x="214" y="77">B</text></g>',
+      sector:'<path d="M151 117 78 75a84.29 84.29 0 0 1 146 0Z" fill="#f2c887"/><g stroke="none" fill="#24493f" font-style="italic" font-size="16"><text x="62" y="76">A</text><text x="229" y="76">B</text><text x="146" y="137">O</text></g>',
+      cone:'<path d="M154 13 98 111c0 20 112 20 112 0Z" fill="#efc997"/><path d="M98 111c0-19 112-19 112 0" fill="none" stroke-dasharray="4 4"/>',
+      cylinder:'<path d="M99 33v76c0 25 112 25 112 0V33" fill="#91c3b5"/><ellipse cx="155" cy="33" rx="56" ry="17" fill="#d2e6d6"/>'
+    };
+    fig.innerHTML='<svg viewBox="0 0 310 145" role="img" aria-label="'+item.desc+'"><g stroke="#41665c" stroke-width="2" stroke-linejoin="round">'+parts[item.plane||item.viewModel]+'</g></svg>';
+  }
+
   function diagram(item) {
+    if(item.plane||item.viewModel){studyDiagram(item);return;}
     if (item.model) { depictModels(item); return; }
     const cells = item.net ? item.net.cells : item.cells;
     const unit = 40, w = Math.max(...cells.map(p => p[0])) + 1, h = Math.max(...cells.map(p => p[1])) + 1;
@@ -1164,8 +1802,8 @@ window.Solids = (() => {
     const title = document.createElement('strong');
     title.textContent = choice === item.answer ? '答对了' : '再观察一下，正确答案是“' + correctAnswer(step) + '”。';
     feedback.replaceChildren(title, document.createTextNode(item.reason));
-    view.hidden = !item.net && !item.model;
-    view.textContent = item.model ? '回看这个立体图形' : '查看折叠演示';
+    view.hidden = !item.net && !item.model && !item.plane && !item.viewModel;
+    view.textContent = item.plane ? '回看平面图形' : item.viewModel ? '回看三视图' : item.model ? '回看这个立体图形' : '查看折叠演示';
     next.hidden = false;
     next.textContent = step === items.length - 1 ? '查看结果' : '下一题';
   }
@@ -1209,11 +1847,13 @@ window.Solids = (() => {
   view.onclick = () => {
     const item = items[step];
     dialog.close();
-    if (item.model) window.enterPairLesson(item.model);
+    if (item.plane) window.goGeometry('plane',item.plane);
+    else if (item.viewModel) window.goGeometry('solid',item.viewModel,{mode:'views'});
+    else if (item.model) window.enterPairLesson(item.model);
     else window.showNet(item.net.id);
   };
   window.openQuiz = (kind = 'net') => {
-    group = kind === 'pair' ? groups.pair : groups.net;
+    group = Object.prototype.hasOwnProperty.call(groups,kind) ? groups[kind] : groups.net;
     items = group.items; step = group.step; answers = group.answers;
     render();
     if (!dialog.open) dialog.showModal();
